@@ -823,6 +823,26 @@ body.pic .poi{width:27vmin;left:-13.5vmin}
    rgba(96,112,56,.09) .46vmin .66vmin,
    rgba(0,0,0,.16) .66vmin .84vmin);
  box-shadow:inset 0 .2vmin 0 rgba(196,206,138,.22),inset 0 0 0 .1vmin rgba(28,20,4,.55),inset 0 .45vmin .9vmin rgba(0,0,0,.42),inset 0 -.25vmin .6vmin rgba(0,0,0,.3)}
+.plot{pointer-events:auto;cursor:pointer}
+.plot.wild{background:#4f4122;background-image:repeating-linear-gradient(90deg,
+   rgba(0,0,0,.16) 0 .2vmin,rgba(108,124,66,.10) .2vmin .5vmin,rgba(0,0,0,.12) .5vmin .9vmin)}
+.plot.till{background:#5b4a24;background-image:repeating-linear-gradient(90deg,
+   rgba(0,0,0,.24) 0 .18vmin,rgba(146,132,84,.16) .18vmin .5vmin,rgba(0,0,0,.18) .5vmin .9vmin)}
+.plot.ripe{box-shadow:inset 0 0 4.5vmin rgba(255,206,88,.72),inset 0 0 0 .22vmin rgba(255,228,140,.95),inset 0 .2vmin 0 rgba(196,206,138,.22)}
+.plot-ripe{position:absolute;left:50%;top:34%;width:3vmin;height:3vmin;margin:-1.5vmin 0 0 -1.5vmin;border-radius:50%;
+ background:-webkit-radial-gradient(50% 50%,#fff8d8 0%,rgba(255,214,106,.62) 42%,rgba(255,214,106,0) 72%);background:radial-gradient(50% 50%,#fff8d8 0%,rgba(255,214,106,.62) 42%,rgba(255,214,106,0) 72%);
+ -webkit-animation:ripePulse 1.5s ease-in-out infinite;animation:ripePulse 1.5s ease-in-out infinite}
+@-webkit-keyframes ripePulse{0%,100%{-webkit-transform:scale(.8);opacity:.55}50%{-webkit-transform:scale(1.25);opacity:1}}
+@keyframes ripePulse{0%,100%{transform:scale(.8);opacity:.55}50%{transform:scale(1.25);opacity:1}}
+.crop.star{width:3.8vmin;height:3.8vmin;left:-1.9vmin;top:-3.8vmin;
+ -webkit-animation:starBob 1.5s ease-in-out infinite;animation:starBob 1.5s ease-in-out infinite}
+.crop.star svg{width:100%;height:100%;display:block;overflow:visible}
+@-webkit-keyframes starBob{0%,100%{-webkit-transform:rotateX(var(--nrx,0deg)) translateY(0)}50%{-webkit-transform:rotateX(var(--nrx,0deg)) translateY(-1vmin)}}
+@keyframes starBob{0%,100%{transform:rotateX(var(--nrx,0deg)) translateY(0)}50%{transform:rotateX(var(--nrx,0deg)) translateY(-1vmin)}}
+.wd-toast{position:absolute;left:50%;bottom:11vmin;-webkit-transform:translateX(-50%);transform:translateX(-50%);z-index:18;
+ padding:.9vmin 2.4vmin;border-radius:2vmin;font-size:2vmin;color:#eafff2;background:rgba(6,32,20,.9);
+ border:.16vmin solid rgba(150,230,190,.35);opacity:0;-webkit-transition:opacity .22s ease;transition:opacity .22s ease;pointer-events:none;white-space:nowrap}
+.wd-toast.on{opacity:1}
 .plot.grown{background-image:repeating-linear-gradient(90deg,
    rgba(0,0,0,.18) 0 .18vmin,
    rgba(158,182,98,.19) .18vmin .46vmin,
@@ -989,6 +1009,7 @@ body.pic .hd-stick{border-color:rgba(180,230,200,.4)}
   </div>
   <button class="wd-reset" id="wdReset" aria-label="回正视角"></button>
   <div class="hd-stick" id="hdStick"><i></i><span class="hd-knob" id="hdKnob"></span></div>
+  <div class="wd-toast" id="wdToast"></div>
   <div class="wd-tip">拖动可移动 · 双指转视角 · 点建筑进入</div>
 </div>
 
@@ -3394,7 +3415,7 @@ function goto(name, force){
   for(var i=0;i<screens.length;i++) $(screens[i]).className = 'screen';
   $('s-'+name).className = 'screen on';
   current = name;
-  if(name === 'world'){ wdSync(); wdSheetClose(); wdEnter(); }
+  if(name === 'world'){ wdSync(); wdSheetClose(); wdFarmSync(true); wdFarmStart(); wdEnter(); }
   if(name === 'farm'){ fmInit(); }
   else if(name === 'ddz'){ newGame(); }
   else if(name === 'gomoku'){ gomokuInit(); }
@@ -9484,54 +9505,149 @@ function wdTreeArt(k){
    +'<circle cx="21" cy="14" r="8.4" fill="'+c+'" opacity=".95"/>'
    +'<path d="M14 18 q7 -5 14 0" stroke="#4f9152" stroke-width="1.4" fill="none" opacity=".6"/></svg>';
 }
-function wdFarmRender(){
-  var box = $('wdFarm'); if(!box || box.getAttribute('data-done')==='1') return;
-  var html = '', P = WD_PLOT, r, c, ch, i;
-  for(r=0;r<4;r++){
-    for(c=0;c<4;c++){
-      ch = (r*4+c) % 5;
-      html += '<div class="plot'+(ch<3?' grown':'')+'" style="left:'+P.x[c]+'%;top:'+P.y[r]+'%;width:'+P.w+'%;height:'+P.h+'%">'
-        + '<span class="plot-lip"></span></div>';
-    }
+function wdWeedArt(){
+  return '<svg viewBox="0 0 24 20" preserveAspectRatio="xMidYMax meet">'
+   +'<path d="M8 19 q-4 -5 -1 -10 q3 3 1 10" fill="#3d5a2a"/>'
+   +'<path d="M13 19 q3 -6 6 -8 q-1 6 -6 8" fill="#456530"/>'
+   +'<path d="M17 19 q-2 -4 -5 -5 q3 -1 5 5" fill="#334d22"/></svg>';
+}
+function fmCropIdx(k){
+  for(var i=0;i<FM_CROPS.length;i++){ if(FM_CROPS[i].k===k) return i; }
+  return 0;
+}
+function wdToast(msg){
+  var t = $('wdToast'); if(!t) return;
+  t.textContent = msg; t.className = 'wd-toast on';
+  if(WD_TOAST_T) clearTimeout(WD_TOAST_T);
+  WD_TOAST_T = setTimeout(function(){ t.className = 'wd-toast'; }, 1600);
+}
+var WD_TOAST_T = null, WD_SIG = '';
+function wdFarmSync(force){
+  var box = $('wdFarm'); if(!box) return;
+  if(!FM) fmLoad();
+  var P = WD_PLOT, r, c, i, sig = '';
+  for(i=0;i<FM_N;i++){
+    var q = FM.plots[i];
+    sig += (q ? q.st : 0) + (q && q.st===2 ? Math.round(fmProg(q)*12) : '') + '|';
   }
-  /* 作物：每块田一到两株，立起来 */
-  var CROP_AT = [];
+  if(!force && sig === WD_SIG) return;
+  WD_SIG = sig;
+  var plots = '', crops = '';
   for(r=0;r<4;r++){
     for(c=0;c<4;c++){
-      var t=(r*4+c)%5;
-      for(i=0;i<2;i++){
-        CROP_AT.push({x:P.x[c]+P.w*(0.24+i*0.5), y:P.y[r]+P.h*0.60, t:t, s:.72});
-        CROP_AT.push({x:P.x[c]+P.w*(0.24+i*0.5), y:P.y[r]+P.h*1.00, t:t, s:1});
+      i = r*4+c;
+      var p = FM.plots[i] || {st:0};
+      var st = p.st;
+      var pr = (st===2 || st===3) ? fmProg(p) : 0;
+      var ripe = (st===3) || (st===2 && pr >= 1);
+      var cls = 'plot' + (st===0 ? ' wild' : (st===1 ? ' till' : (ripe ? ' ripe' : ' grow')));
+      plots += '<div class="'+cls+'" data-plot="'+i+'" style="left:'+P.x[c]+'%;top:'+P.y[r]+'%;width:'+P.w+'%;height:'+P.h+'%">'
+        + '<span class="plot-lip"></span>'
+        + (ripe ? '<span class="plot-ripe"></span>' : '')
+        + '</div>';
+      var yb = P.y[r] + P.h * 1.00, yb2 = P.y[r] + P.h * 0.62;
+      if(ripe){
+        crops += '<div class="crop-wrap" style="left:'+(P.x[c]+P.w*0.5).toFixed(2)+'%;top:'+(P.y[r]+P.h*0.34).toFixed(2)+'%">'
+          + '<span class="crop star"><svg viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet">'
+          + '<path d="M12 2.4 15 9.2 22.2 9.9 16.7 14.6 18.4 21.7 12 17.9 5.6 21.7 7.3 14.6 1.8 9.9 9 9.2Z" fill="#ffe27a" stroke="#c99427" stroke-width="1.4"/>'
+          + '</svg></span></div>';
+      }
+      if(st===2 || st===3){
+        var t = fmCropIdx(p.k);
+        var sc = ripe ? 1 : (0.58 + 0.42*pr);
+        for(var n=0;n<3;n++){
+          var xx = P.x[c] + P.w*(0.2 + n*0.3);
+          crops += '<div class="crop-wrap" style="left:'+xx.toFixed(2)+'%;top:'+yb.toFixed(2)+'%">'
+            + '<span class="crop" style="width:'+(8.0*sc).toFixed(2)+'vmin;height:'+(6.2*sc).toFixed(2)+'vmin;'
+            + 'left:'+(-4.0*sc).toFixed(2)+'vmin;top:'+(-6.2*sc).toFixed(2)+'vmin;'
+            + '-webkit-transform:rotateX(var(--nrx,0deg));transform:rotateX(var(--nrx,0deg))">'+wdCropArt(t)+'</span></div>';
+        }
+        for(n=0;n<2;n++){
+          var xb = P.x[c] + P.w*(0.34 + n*0.34);
+          crops += '<div class="crop-wrap" style="left:'+xb.toFixed(2)+'%;top:'+yb2.toFixed(2)+'%">'
+            + '<span class="crop" style="width:'+(5.8*sc).toFixed(2)+'vmin;height:'+(4.5*sc).toFixed(2)+'vmin;'
+            + 'left:'+(-2.9*sc).toFixed(2)+'vmin;top:'+(-4.5*sc).toFixed(2)+'vmin;'
+            + '-webkit-transform:rotateX(var(--nrx,0deg));transform:rotateX(var(--nrx,0deg))">'+wdCropArt(t)+'</span></div>';
+        }
+      } else if(st === 0){
+        for(var m=0;m<2;m++){
+          var xw = P.x[c] + P.w*(0.26 + m*0.46);
+          crops += '<div class="crop-wrap" style="left:'+xw.toFixed(2)+'%;top:'+yb.toFixed(2)+'%">'
+            + '<span class="crop" style="width:3.6vmin;height:3.0vmin;left:-1.8vmin;top:-3.0vmin;'
+            + '-webkit-transform:rotateX(var(--nrx,0deg));transform:rotateX(var(--nrx,0deg))">'+wdWeedArt()+'</span></div>';
+        }
       }
     }
   }
-  for(i=0;i<CROP_AT.length;i++){
-    var q=CROP_AT[i];
-    html += '<div class="crop-wrap" style="left:'+q.x.toFixed(2)+'%;top:'+q.y.toFixed(2)+'%">'
-      + '<span class="crop" style="-webkit-transform:rotateX(var(--nrx,0deg)) scale('+q.s+');transform:rotateX(var(--nrx,0deg)) scale('+q.s+')">'+wdCropArt(q.t)+'</span></div>';
+  box.innerHTML = plots + crops;
+  var ps = box.querySelectorAll('.plot');
+  for(var j=0;j<ps.length;j++){
+    (function(el){
+      el.onclick = function(){
+        if(Date.now() < WDC.block) return;
+        wdTapPlot(+el.getAttribute('data-plot'));
+      };
+    })(ps[j]);
   }
-  /* 装饰：篱笆两段 + 干草 + 水井 + 树 */
-  var DECO = [
-    {a:'fence', x:8,  y:81.5, w:36, h:3.2},
-    {a:'fence', x:56, y:81.5, w:36, h:3.2},
-    {a:'hay',   x:6.5,  y:31, w:7,  h:5.6},
-    {a:'hay',   x:92,   y:31.5, w:6.4, h:5.2},
-    {a:'well',  x:49.4, y:29.5, w:6.4, h:6.6},
-    {a:'tree',  x:3.4,  y:22,  w:8,  h:9.6, k:0},
-    {a:'tree',  x:95,   y:22.5, w:7.6, h:9,  k:1},
-    {a:'tree',  x:86,   y:15,  w:6.6, h:8,  k:0}
-  ];
-  for(i=0;i<DECO.length;i++){
-    var d=DECO[i], art;
-    if(d.a==='fence') art=wdFenceArt();
-    else if(d.a==='hay') art=wdHayArt();
-    else if(d.a==='well') art=wdWellArt();
-    else art=wdTreeArt(d.k);
-    html += '<div class="deco-wrap" style="left:'+d.x+'%;top:'+d.y+'%">'
-      + '<span class="deco" style="left:'+(-d.w/2)+'vmin;top:'+(-d.h)+'vmin;width:'+d.w+'vmin;height:'+d.h+'vmin">'+art+'</span></div>';
+  if(!box.getAttribute('data-deco')){
+    box.setAttribute('data-deco','1');
+    var deco = '';
+    var DECO = [
+      {a:'fence', x:19.4, y:79.4, w:26, h:2.8},
+      {a:'fence', x:66.0, y:79.4, w:26, h:2.8},
+      {a:'hay',   x:12.4, y:31.0, w:6.4, h:5.0},
+      {a:'well',  x:48.4, y:30.6, w:5.6, h:5.8},
+      {a:'tree',  x:95.5, y:22.5, w:7.4, h:8.8, k:1},
+      {a:'tree',  x:89.0, y:15.0, w:6.4, h:7.6, k:0}
+    ];
+    for(var d=0;d<DECO.length;d++){
+      var o = DECO[d], art;
+      if(o.a==='fence') art = wdFenceArt();
+      else if(o.a==='hay') art = wdHayArt();
+      else if(o.a==='well') art = wdWellArt();
+      else art = wdTreeArt(o.k);
+      deco += '<div class="deco-wrap" style="left:'+o.x+'%;top:'+o.y+'%">'
+        + '<span class="deco" style="left:'+(-o.w/2)+'vmin;top:'+(-o.h)+'vmin;width:'+o.w+'vmin;height:'+o.h+'vmin">'+art+'</span></div>';
+    }
+    box.insertAdjacentHTML('beforeend', deco);
   }
-  box.innerHTML = html;
-  box.setAttribute('data-done','1');
+}
+function wdTapPlot(i){
+  if(!FM) fmLoad();
+  var p = FM.plots[i]; if(!p) return;
+  initAudio();
+  var st0 = p.st, c0 = FM.coin, pr0 = fmProg(p), bag0 = {};
+  for(var k in FM.bag) bag0[k] = FM.bag[k];
+  fmClick(i);
+  var msg = '';
+  if(st0 === 0 && p.st === 1) msg = '翻土好了';
+  else if(st0 === 1 && p.st === 2){
+    var cc = fmCrop(p.k); msg = '种下 ' + (cc ? cc.n : '') + ' · ' + (cc ? cc.grow : 0) + ' 秒成熟';
+  }
+  else if((st0 === 2 || st0 === 3) && p.st === 1){
+    var g = 0;
+    for(var k2 in FM.bag){ g += (FM.bag[k2] || 0) - (bag0[k2] || 0); }
+    msg = '收获 +' + g + ' 入库';
+  }
+  else if(st0 === 2 && p.st === 2 && fmProg(p) > pr0) msg = '浇水了，提前 25%';
+  else if(st0 === 1 && p.st === 1 && FM.coin === c0) msg = '金币不够或等级未解锁';
+  else if(st0 === 2 && p.st === 2 && p.w) msg = '这块已经浇过水';
+  if(msg) wdToast(msg);
+  wdFarmSync(true);
+  wdSync();
+}
+function wdFarmTick(){
+  if(current !== 'world' || !FM) return;
+  for(var i=0;i<FM_N;i++){
+    var p = FM.plots[i];
+    if(p && p.st === 2 && fmProg(p) >= 1){ p.st = 3; fmSave(); }
+  }
+  wdFarmSync(false);
+}
+var WD_TICK_T = null;
+function wdFarmStart(){
+  if(WD_TICK_T) return;
+  WD_TICK_T = setInterval(wdFarmTick, 1400);
 }
 
 function wdRender(){
@@ -9618,7 +9734,7 @@ function wdOpen(k){
 }
 function wdBoot(){
   hdBoot();
-  wdFarmRender();
+  wdFarmSync(true);
   wdRender();
   wdSync();
   wdBindDrag();

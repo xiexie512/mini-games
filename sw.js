@@ -1,5 +1,5 @@
-var CACHE = 'minigames-v35';
-var ASSETS = ['index.html','appicon.png','appicon-180.png','manifest.webmanifest'];
+var CACHE = 'minigames-v36';
+var ASSETS = ['index.html','appicon.png','appicon-180.png'];
 self.addEventListener('install', function(e){
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(ASSETS).catch(function(){}); }));
