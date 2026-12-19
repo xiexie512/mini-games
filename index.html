@@ -671,6 +671,87 @@ body.pic .llk-hud,body.pic .st2-hud,body.pic .c4-hud,body.pic .p24-hud,body.pic 
 .fm-toast{position:absolute;left:50%;bottom:6vmin;-webkit-transform:translateX(-50%);transform:translateX(-50%);background:rgba(0,0,0,.72);color:#ffe9b8;font-size:1.9vmin;padding:.9vmin 2.2vmin;border-radius:2vmin;opacity:0;pointer-events:none;-webkit-transition:opacity .25s;transition:opacity .25s;white-space:nowrap}
 .fm-toast.on{opacity:1}
 body.pic .fm-seed .scost{display:none}
+
+/* ---- 农场二期：分区 / 牧场 / 鱼塘 / 加工厂 / 矿洞 ---- */
+.fm-body{position:absolute;left:0;right:0;top:6.4vmin;bottom:0}
+.fm-panel{display:none}
+.fm-panel.on{display:-webkit-box;display:flex}
+.fm-tabs{position:absolute;left:0;right:0;top:0;height:6.4vmin;display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;padding:0 3.4vmin;z-index:3}
+.fm-tab{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;background:rgba(255,255,255,.055);border:.15vmin solid rgba(255,255,255,.12);border-radius:1.8vmin;padding:.6vmin 1.6vmin;margin-right:1.1vmin;color:#a8d3ba;font-size:1.9vmin;line-height:1;font-weight:600;font-family:inherit;-webkit-appearance:none;appearance:none}
+.fm-tab svg{width:2.9vmin;height:2.9vmin;margin-right:.7vmin;display:block;flex:none}
+.fm-tab.on{background:rgba(246,196,83,.18);border-color:#f6c453;color:#ffe9b8;box-shadow:0 0 2vmin rgba(246,196,83,.3)}
+.fm-tab:active{-webkit-transform:scale(.95);transform:scale(.95)}
+.fm-bag{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;justify-content:space-between;background:rgba(0,0,0,.3);border:.15vmin solid rgba(246,196,83,.3);border-radius:1.6vmin;padding:.6vmin 1.2vmin;margin-bottom:1.05vmin;font-size:1.62vmin;color:#ffd99a;line-height:1.2}
+.fm-bag b{color:#fff;font-weight:800}
+.fm-bag button{background:-webkit-linear-gradient(top,#ffd76a,#e6a41a);background:linear-gradient(180deg,#ffd76a,#e6a41a);border:0;color:#4a2c00;font-family:inherit;font-weight:800;font-size:1.62vmin;padding:.5vmin 1.2vmin;border-radius:1.1vmin;-webkit-appearance:none;appearance:none;flex:none;margin-left:.6vmin}
+/* 牧场 / 鱼塘 */
+.fm-zone{-webkit-box-flex:1;flex:1;min-width:0;display:-webkit-box;display:flex;-webkit-box-orient:vertical;flex-direction:column}
+.pn-row{display:-webkit-box;display:flex;-webkit-flex-wrap:nowrap;flex-wrap:nowrap;flex:1;min-height:0}
+.pn-card{width:calc((100% - 2.4vmin)/3);height:100%;margin:0 1.2vmin 0 0;border-radius:2vmin;background:rgba(255,255,255,.05);border:.18vmin solid rgba(255,255,255,.12);position:relative;display:-webkit-box;display:flex;-webkit-box-orient:vertical;flex-direction:column;-webkit-box-align:center;align-items:center;-webkit-box-pack:center;justify-content:center;overflow:hidden;text-align:center}
+.pn-card:nth-child(3n){margin-right:0}
+.pn-card.empty{border-style:dashed;border-color:rgba(255,255,255,.2)}
+.pn-card.ready{border-color:#f6c453;box-shadow:inset 0 0 0 .2vmin rgba(246,196,83,.5),0 0 2.4vmin rgba(246,196,83,.35);background:rgba(246,196,83,.1)}
+.pn-card.hungry{border-color:rgba(226,122,64,.7)}
+.pn-card:active{-webkit-transform:scale(.97);transform:scale(.97)}
+.pn-art{width:15.5vmin;height:15.5vmin;flex:none;margin-top:.4vmin}
+.pn-art svg{display:block;width:100%;height:100%}
+.pn-nm{font-size:2.6vmin;color:#eaf7ef;font-weight:700;line-height:1.3;margin-top:.6vmin}
+.pn-st{font-size:1.95vmin;color:#9fc9b3;line-height:1.3;margin-top:.3vmin}
+.pn-card.ready .pn-st{color:#ffdf9a;font-weight:700}
+.pn-card.hungry .pn-st{color:#ffb897}
+.pn-bar{position:absolute;left:1.1vmin;right:1.1vmin;bottom:.9vmin;height:.9vmin;border-radius:.5vmin;background:rgba(0,0,0,.42);overflow:hidden}
+.pn-bar i{display:block;height:100%;width:0;border-radius:.5vmin;background:-webkit-linear-gradient(left,#7ee0a3,#f6c453);background:linear-gradient(90deg,#7ee0a3,#f6c453);-webkit-transition:width .4s;transition:width .4s}
+.pn-tag{position:absolute;right:.7vmin;top:.7vmin;background:-webkit-linear-gradient(top,#ffd76a,#e6a41a);background:linear-gradient(180deg,#ffd76a,#e6a41a);color:#4a2c00;font-size:1.42vmin;font-weight:800;line-height:1;padding:.42vmin .7vmin;border-radius:.8vmin}
+.pn-shop{display:-webkit-box;display:flex;flex:none;margin-top:1.3vmin}
+.pn-buy{-webkit-box-flex:1;flex:1;margin-right:1.2vmin;background:rgba(255,255,255,.055);border:.15vmin solid rgba(255,255,255,.14);border-radius:1.7vmin;padding:.8vmin 1vmin;display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;text-align:left;font-family:inherit;color:inherit;-webkit-appearance:none;appearance:none}
+.pn-buy:last-child{margin-right:0}
+.pn-buy.lock{opacity:.4}
+.pn-buy:active{-webkit-transform:scale(.97);transform:scale(.97)}
+.pn-buy .stxt{-webkit-box-flex:1;flex:1;min-width:0}
+.pn-buy .sic{width:5.6vmin;height:5.6vmin;flex:none;margin-right:.9vmin}
+.pn-buy .sic svg{display:block;width:100%;height:100%}
+.pn-buy .snm{font-size:1.85vmin;color:#eaf7ef;font-weight:600;line-height:1.2}
+.pn-buy .scost{font-size:1.45vmin;color:#ffd99a;line-height:1.35;white-space:nowrap}
+/* 鱼塘 */
+.fm-pond{background:-webkit-linear-gradient(top,rgba(30,90,130,.3),rgba(10,60,90,.12));background:linear-gradient(180deg,rgba(30,90,130,.3),rgba(10,60,90,.12));border-radius:2.2vmin;padding:1.2vmin}
+.pn-card.wet{background:rgba(46,132,180,.16);border-color:rgba(120,200,240,.32)}
+/* 加工厂 */
+.fac-grid{display:-webkit-box;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;align-content:flex-start;flex:1;min-height:0}
+.fac-card{-webkit-box-flex:0;flex:0 0 auto;width:calc((100% - 2.4vmin)/3);height:30.5vmin;box-sizing:border-box;margin:0 1.2vmin 1.2vmin 0;border-radius:1.9vmin;background:rgba(255,255,255,.05);border:.18vmin solid rgba(255,255,255,.12);padding:1.6vmin 1.5vmin 2vmin;position:relative;overflow:hidden;font-family:inherit;color:inherit;text-align:left;-webkit-appearance:none;appearance:none;display:-webkit-box;display:flex;-webkit-box-orient:horizontal;flex-direction:row;-webkit-box-align:center;align-items:center;-webkit-box-pack:start;justify-content:flex-start}
+.fac-card:nth-child(3n){margin-right:0}
+.fac-card.busy{border-color:rgba(126,224,163,.6);background:rgba(126,224,163,.09)}
+.fac-card.done{border-color:#f6c453;background:rgba(246,196,83,.14);box-shadow:0 0 2.2vmin rgba(246,196,83,.32)}
+.fac-card.nom{opacity:.42}
+.fac-card:active{-webkit-transform:scale(.97);transform:scale(.97)}
+.fac-txt{-webkit-box-flex:1;flex:1;min-width:0}
+.fac-ic{width:8.6vmin;height:8.6vmin;flex:none;margin:0 1.3vmin 0 0}
+.fac-ic svg{display:block;width:100%;height:100%}
+.fac-nm{font-size:2.3vmin;color:#eaf7ef;font-weight:700;line-height:1.2}
+.fac-rule{font-size:1.42vmin;color:#9fc9b3;line-height:1.5;margin-top:.5vmin;white-space:normal}
+.fac-rule b{color:#ffdf9a;font-weight:700}
+.fac-out b{margin-left:1.2vmin}
+.fac-out{margin-top:.8vmin;display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;-webkit-box-pack:start;justify-content:flex-start;font-size:1.7vmin;color:#ffe0a0;width:100%;padding-bottom:1.2vmin}
+.fac-prog{position:absolute;left:0;right:0;bottom:0;height:.85vmin;background:rgba(0,0,0,.4)}
+.fac-prog i{display:block;height:100%;width:0;background:-webkit-linear-gradient(left,#7ee0a3,#f6c453);background:linear-gradient(90deg,#7ee0a3,#f6c453)}
+/* 矿洞 */
+.mine-hd{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;justify-content:space-between;flex:none;margin-bottom:1.1vmin;font-size:1.75vmin;color:#a8d3ba}
+.mine-hd b{color:#ffe0a0;font-weight:800;margin-left:.6vmin}
+.mine-hd .stam{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center}
+.mine-hd .dots{display:-webkit-box;display:flex;margin-left:.8vmin}
+.mine-hd .dots i{width:1.1vmin;height:1.6vmin;border-radius:.3vmin;background:rgba(255,255,255,.14);margin-right:.35vmin;display:block}
+.mine-hd .dots i.f{background:-webkit-linear-gradient(top,#ffd76a,#e6a41a);background:linear-gradient(180deg,#ffd76a,#e6a41a)}
+.mine-grid{display:-webkit-box;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;align-content:flex-start;flex:1;min-height:0}
+.mn-cell{width:calc((100% - 4.5vmin)/6);height:calc((100% - 3.6vmin)/5);margin:0 .9vmin .9vmin 0;border-radius:1.2vmin;background:#2a2119 repeating-linear-gradient(45deg,rgba(0,0,0,.16) 0 .8vmin,rgba(255,255,255,.045) .8vmin 1.6vmin);border:.15vmin solid rgba(255,255,255,.1);display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;-webkit-box-pack:center;justify-content:center;position:relative}
+.mn-cell:nth-child(6n){margin-right:0}
+.mn-cell:nth-child(n+25){margin-bottom:0}
+.mn-cell.out{background:#221a13;border-style:dashed;opacity:1;border-color:rgba(255,255,255,.06)}
+.mn-cell.out .mn-gem{opacity:1}
+.mn-cell:active{-webkit-transform:scale(.94);transform:scale(.94)}
+.mn-cell.nostam{opacity:.55}
+.mn-gem{width:74%;height:74%}
+.mn-gem svg{display:block;width:100%;height:100%}
+.mn-ore-list .or{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;justify-content:space-between;background:rgba(255,255,255,.055);border:.15vmin solid rgba(255,255,255,.1);border-radius:1.4vmin;padding:.55vmin 1vmin;margin-bottom:.7vmin;font-size:1.6vmin;color:#dfeee6}
+.mn-ore-list .or b{color:#ffe0a0;font-weight:700}
 </style>
 <link rel="icon" type="image/png" href="appicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="appicon-180.png">
@@ -1465,18 +1546,66 @@ body.pic .fm-seed .scost{display:none}
       <button class="icoBtn" id="btnSound29" data-icon="sound">音效</button>
     </div>
   </div>
-  <div class="rules">点荒地开垦，再点一次播下选中种子；生长中可浇水提速 25%；成熟带金边时点它收金币。金币与长势自动存档，关掉网页也会继续长。</div>
+  <div class="rules">农田收获的作物进仓库，可卖出也可送加工厂增值；牧场、鱼塘按点收，矿洞挖矿得金币。全部离线运行，关掉网页也继续长。</div>
   <div class="gwrap">
-    <div class="fm-in">
-      <div class="fm-left">
-        <div class="fm-hud">
-          <div class="fm-coin"><i></i><b id="fmCoin">120</b></div>
-          <div class="fm-lv"><span>Lv <b id="fmLv">1</b></span><span class="fm-bar"><span id="fmExp"></span></span></div>
+    <div class="fm-tabs" id="fmTabs"></div>
+    <div class="fm-body">
+
+      <div class="fm-panel fm-in on" data-p="field">
+        <div class="fm-left">
+          <div class="fm-hud">
+            <div class="fm-coin"><i></i><b id="fmCoin">120</b></div>
+            <div class="fm-lv"><span>Lv <b id="fmLv">1</b></span><span class="fm-bar"><span id="fmExp"></span></span></div>
+          </div>
+          <div class="fm-field" id="fmField"></div>
         </div>
-        <div class="fm-field" id="fmField"></div>
+        <div class="fm-right">
+          <div class="fm-bag" id="fmBag"></div>
+          <div class="fm-seeds" id="fmSeeds"></div>
+        </div>
+        <div class="fm-toast"></div>
       </div>
-      <div class="fm-right"><div class="fm-seeds" id="fmSeeds"></div></div>
-      <div class="fm-toast" id="fmToast"></div>
+
+      <div class="fm-panel fm-in" data-p="pen">
+        <div class="fm-zone">
+          <div class="pn-row" id="penRow"></div>
+          <div class="pn-shop" id="penShop"></div>
+        </div>
+        <div class="fm-toast"></div>
+      </div>
+
+      <div class="fm-panel fm-in" data-p="pond">
+        <div class="fm-zone fm-pond">
+          <div class="pn-row" id="pondRow"></div>
+          <div class="pn-shop" id="pondShop"></div>
+        </div>
+        <div class="fm-toast"></div>
+      </div>
+
+      <div class="fm-panel fm-in" data-p="fac">
+        <div class="fm-left"><div class="fac-grid" id="facGrid"></div></div>
+        <div class="fm-right">
+          <div class="fm-bag" id="facBag"></div>
+          <div class="mn-ore-list" id="facInv"></div>
+        </div>
+        <div class="fm-toast"></div>
+      </div>
+
+      <div class="fm-panel fm-in" data-p="mine">
+        <div class="fm-left">
+          <div class="mine-hd">
+            <span>矿洞第 <b id="fmMnD">1</b> 层</span>
+            <span class="stam">体力 <b id="fmMnStam">20</b></span>
+          </div>
+          <div class="mine-grid" id="fmMnGrid"></div>
+        </div>
+        <div class="fm-right">
+          <div class="fm-bag" id="fmMnBag"></div>
+          <div class="mn-ore-list" id="fmMnOre"></div>
+        </div>
+        <div class="fm-toast"></div>
+      </div>
+
     </div>
   </div>
 </div>
@@ -6996,11 +7125,11 @@ function mjWin(seat, selfDraw, t){
 
 /* ==================== 扫雷 ==================== */
 var MN = {n:9, mines:10, cells:[], flags:0, over:false, t0:0, timer:0, first:true};
-function mnEl(i){ return $('mnGrid').children[i]; }
+function mnEl(i){ return $('fmMnGrid').children[i]; }
 function mnNew(){
   if(MN.timer){ clearInterval(MN.timer); MN.timer = 0; }
   MN.cells = []; MN.flags = 0; MN.over = false; MN.t0 = 0; MN.first = true;
-  var i, g = $('mnGrid'); g.innerHTML = '';
+  var i, g = $('fmMnGrid'); g.innerHTML = '';
   for(i=0;i<MN.n*MN.n;i++) MN.cells.push({mine:false, o:false, f:false, c:0});
   for(i=0;i<MN.n*MN.n;i++){
     var d = document.createElement('div');
@@ -7947,11 +8076,44 @@ function fmArt(k){
   }
   return S+g+'</svg>';
 }
+var FM_ANIMALS = [
+  {k:'chicken', n:'鸡', cost:60,  prod:30,  yield:3, price:10, feed:8,  lv:1},
+  {k:'sheep',   n:'羊', cost:130, prod:50,  yield:1, price:45, feed:12, lv:3},
+  {k:'cow',     n:'牛', cost:200, prod:60,  yield:2, price:30, feed:20, lv:5}
+];
+var FM_FISH = [
+  {k:'fish',   n:'鱼', cost:40,  prod:50,  yield:2, price:20, feed:6,  lv:1},
+  {k:'shrimp', n:'虾', cost:70,  prod:80,  yield:2, price:30, feed:10, lv:3},
+  {k:'crab',   n:'蟹', cost:110, prod:110, yield:1, price:70, feed:15, lv:5}
+];
+var FM_RECIPES = [
+  {k:'flour', n:'面包',   from:'wheat',   need:5, time:20, price:62,  lv:1},
+  {k:'juice', n:'胡萝卜汁', from:'carrot',  need:4, time:30, price:70,  lv:1},
+  {k:'sauce', n:'番茄酱', from:'tomato',  need:4, time:40, price:90,  lv:2},
+  {k:'can',   n:'玉米罐头', from:'corn',    need:4, time:50, price:110, lv:4},
+  {k:'pie',   n:'南瓜派', from:'pumpkin', need:3, time:60, price:150, lv:6}
+];
+var FM_ORES = [
+  {k:'coal',   n:'煤', price:8},
+  {k:'iron',   n:'铁', price:22},
+  {k:'silver', n:'银', price:45},
+  {k:'gold',   n:'金', price:90},
+  {k:'gem',    n:'钻石', price:260}
+];
+var FM_MN_N = 30, FM_STAM_MAX = 20, FM_STAM_MS = 12000;
+var FM_TABS = [
+  {k:'field', n:'农田'},
+  {k:'pen',   n:'牧场'},
+  {k:'pond',  n:'鱼塘'},
+  {k:'fac',   n:'加工厂'},
+  {k:'mine',  n:'矿洞'}
+];
 function fmDefault(){
   var p=[],i;
   for(i=0;i<FM_N;i++) p.push({st:0,k:null,at:0,grow:0,w:0});
   p[0].st=1;
-  return {coin:120, lv:1, exp:0, sel:'wheat', plots:p, nodes:[], timer:null, stat:{}, toastT:null};
+  return {coin:120, lv:1, exp:0, sel:'wheat', plots:p, nodes:[], timer:null, stat:{}, toastT:null,
+          bag:{}, pen:[null,null,null], pond:[null,null,null], fac:[], mine:fmMineNew(), tab:'field'};
 }
 function fmLoad(){
   var d=null, i;
@@ -7965,12 +8127,22 @@ function fmLoad(){
       FM.plots[i]={st:q.st||0, k:q.k||null, at:q.at||0, grow:q.grow||0, w:q.w||0};
     }
   }
+  if(d){
+    if(d.bag && typeof d.bag==='object') FM.bag=d.bag;
+    if(d.pen && d.pen.length===3) FM.pen=d.pen;
+    if(d.pond && d.pond.length===3) FM.pond=d.pond;
+    if(d.fac && d.fac.length) FM.fac=d.fac;
+    if(d.mine) FM.mine=d.mine;
+    if(d.tab) FM.tab=d.tab;
+  }
+  if(!FM.mine) FM.mine=fmMineNew();
 }
 function fmSave(){
   if(!FM) return;
   try{
     localStorage.setItem('farmSave', JSON.stringify({
-      coin:FM.coin, lv:FM.lv, exp:FM.exp, sel:FM.sel, stat:FM.stat, plots:FM.plots
+      coin:FM.coin, lv:FM.lv, exp:FM.exp, sel:FM.sel, stat:FM.stat, plots:FM.plots,
+      bag:FM.bag, pen:FM.pen, pond:FM.pond, fac:FM.fac, mine:FM.mine, tab:FM.tab
     }));
   }catch(e){}
 }
@@ -8055,8 +8227,9 @@ function fmPick(k){
   FM.sel=k; sfx('click'); fmSave(); fmBuildSeeds();
 }
 function fmToast(msg){
-  var t=$('fmToast');
-  if(!t || !FM) return;
+  if(!FM) return;
+  var t=document.querySelector('#s-farm .fm-panel.on .fm-toast');
+  if(!t) return;
   t.textContent=msg; t.className='fm-toast on';
   if(FM.toastT) clearTimeout(FM.toastT);
   FM.toastT=setTimeout(function(){ t.className='fm-toast'; }, 1700);
@@ -8078,15 +8251,16 @@ function fmClick(i){
   }
   if(fmProg(p)>=1){
     c2=fmCrop(p.k);
-    gain=c2.num*c2.price;
-    FM.coin+=gain; FM.exp+=1;
-    FM.stat[p.k]=(FM.stat[p.k]||0)+c2.num;
+    gain=c2.num;
+    FM.bag[p.k]=(FM.bag[p.k]||0)+gain;
+    FM.exp+=1;
+    FM.stat[p.k]=(FM.stat[p.k]||0)+gain;
     up=0;
     while(FM.exp>=FM.lv*8){ FM.exp-=FM.lv*8; FM.lv++; up=1; }
     p.st=1; p.k=null; p.at=0; p.grow=0; p.w=0;
     sfx('win');
-    fmToast('+'+gain+' 金币'+(up?' · 升到 Lv'+FM.lv:''));
-    fmSave(); fmPaint(i); fmHud(); fmBuildSeeds();
+    fmToast('+'+gain+' '+c2.n+' 入库'+(up?' · 升到 Lv'+FM.lv:''));
+    fmSave(); fmPaint(i); fmHud(); fmBagPaint(); fmBuildSeeds();
     return;
   }
   if(p.w){ sfx('err'); fmToast('这块已经浇过水'); return; }
@@ -8103,6 +8277,10 @@ function fmTick(){
     if(p.st===2 && fmProg(p)>=1){ p.st=3; changed=true; sfx('match'); }
     fmPaint(i);
   }
+  if(fmHerdTick('pen')) changed=true;
+  if(fmHerdTick('pond')) changed=true;
+  if(fmFacTick()) changed=true;
+  if(fmMineTick()) changed=true;
   if(changed) fmSave();
 }
 function fmHarvestAll(){
@@ -8113,7 +8291,8 @@ function fmHarvestAll(){
     p=FM.plots[i];
     if(p.st>=2 && fmProg(p)>=1){
       c=fmCrop(p.k);
-      gain+=c.num*c.price; cnt++;
+      FM.bag[p.k]=(FM.bag[p.k]||0)+c.num;
+      gain+=c.num; cnt++;
       FM.stat[p.k]=(FM.stat[p.k]||0)+c.num;
       FM.exp+=1;
       p.st=1; p.k=null; p.at=0; p.grow=0; p.w=0;
@@ -8121,9 +8300,8 @@ function fmHarvestAll(){
   }
   while(FM.exp>=FM.lv*8){ FM.exp-=FM.lv*8; FM.lv++; }
   if(cnt){
-    FM.coin+=gain;
-    sfx('win'); fmToast('收 '+cnt+' 块，+'+gain+' 金币');
-    fmSave(); fmPaintAll(); fmHud(); fmBuildSeeds();
+    sfx('win'); fmToast('收 '+cnt+' 块，+'+gain+' 份入库');
+    fmSave(); fmPaintAll(); fmHud(); fmBagPaint(); fmBuildSeeds();
   } else { sfx('err'); fmToast('还没有成熟的作物'); }
 }
 function fmReset(){
@@ -8141,10 +8319,13 @@ function fmReset(){
 }
 function fmInit(){
   fmLoad();
+  fmTabBuild();
   fmBuildField();
+  fmBagPaint();
   fmBuildSeeds();
   fmPaintAll();
   fmHud();
+  fmTab(FM.tab || 'field', 1);
   if(FM.timer) clearInterval(FM.timer);
   FM.timer=setInterval(fmTick, 500);
   fmTick();
@@ -8153,16 +8334,486 @@ function fmStop(){
   if(FM && FM.timer){ clearInterval(FM.timer); FM.timer=null; }
 }
 
+/* ==================== 农场二期：分区 / 牧场 / 鱼塘 / 加工厂 / 矿洞 ==================== */
+function fmTabArt(k){
+  var S='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">';
+  var g='';
+  if(k==='field'){
+    g='<path d="M3 17h18M3 12.4h18M3 7.8h18"/><path d="M8 7.8V17M16 7.8V17" opacity=".45"/>';
+  } else if(k==='pen'){
+    g='<path d="M4 19.6V9l8-4.2 8 4.2v10.6"/><path d="M3 19.6h18"/><path d="M9 19.6v-5.4h6v5.4"/>';
+  } else if(k==='pond'){
+    g='<path d="M12 3.4c3 4 4.9 6.5 4.9 8.9a4.9 4.9 0 0 1-9.8 0c0-2.4 1.9-4.9 4.9-8.9z"/><path d="M3 20.6h18" opacity=".5"/>';
+  } else if(k==='fac'){
+    g='<circle cx="12" cy="12" r="3.1"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.7 5.7l2.1 2.1M16.2 16.2l2.1 2.1M18.3 5.7l-2.1 2.1M7.8 16.2l-2.1 2.1"/>';
+  } else {
+    g='<path d="M4.4 19.8l9.2-9.2"/><path d="M8.2 4.4c5 .4 8.8 3.4 9.8 7.2-2.8-1.9-5.7-2-7.7-.2"/><path d="M6.2 18l-2 2"/>';
+  }
+  return S+g+'</svg>';
+}
+function fmHerdArt(k){
+  var S='<svg viewBox="0 0 32 32" width="100%" height="100%">', g='';
+  if(k==='chicken'){
+    g='<ellipse cx="15.4" cy="19.6" rx="9" ry="7.4" fill="#f7f3e9"/>'
+    + '<path d="M6.6 20.4c2 2.6 5 3.6 8.4 3.4" stroke="#e2dcce" stroke-width="1.2" fill="none"/>'
+    + '<circle cx="21.6" cy="12.2" r="5.2" fill="#f7f3e9"/>'
+    + '<path d="M20.6 6.6c1-1.4 2.4-1.4 3.2-.2-1.5.8-2.5.6-3.2.2z" fill="#e2543f"/>'
+    + '<path d="M26.6 12.6l3.2 1-3.2 1z" fill="#eaa11d"/>'
+    + '<circle cx="22.6" cy="11.2" r=".85" fill="#3a2a1c"/>'
+    + '<path d="M12.4 25.6l-1.6 3M18 25.6l1.4 3" stroke="#eaa11d" stroke-width="1.5" stroke-linecap="round" fill="none"/>';
+  } else if(k==='sheep'){
+    g='<circle cx="12.2" cy="19.6" r="5.4" fill="#f1efe6"/>'
+    + '<circle cx="19.2" cy="18.2" r="5.8" fill="#f1efe6"/>'
+    + '<circle cx="15.8" cy="22.6" r="4.8" fill="#e9e6da"/>'
+    + '<circle cx="10.4" cy="14.6" r="3.6" fill="#e6dcc8"/>'
+    + '<circle cx="9.2" cy="13.8" r=".75" fill="#3a2a1c"/>'
+    + '<path d="M13 26v3.2M19.4 26v3.2" stroke="#c9b89a" stroke-width="1.6" stroke-linecap="round" fill="none"/>';
+  } else if(k==='cow'){
+    g='<rect x="5.4" y="12.6" width="21.2" height="12" rx="5" fill="#f5f2ea"/>'
+    + '<circle cx="12" cy="17.6" r="2.7" fill="#3b3b45"/>'
+    + '<circle cx="20.4" cy="21.2" r="1.9" fill="#3b3b45"/>'
+    + '<path d="M7.4 10.6c-1.4-1.9-1-3.2.7-3.4.9 1.3 1 2.4.4 3.4zM24.6 10.6c1.4-1.9 1-3.2-.7-3.4-.9 1.3-1 2.4-.4 3.4z" fill="#e8dcc0"/>'
+    + '<ellipse cx="8.4" cy="17.4" rx="1.5" ry="1.1" fill="#e2c9a4"/>'
+    + '<circle cx="9.2" cy="15.6" r=".62" fill="#3b3b45"/><circle cx="12.4" cy="15.6" r=".62" fill="#3b3b45"/>'
+    + '<path d="M11.6 24.6v3.2M20.4 24.6v3.2" stroke="#c9b89a" stroke-width="1.7" stroke-linecap="round" fill="none"/>';
+  } else if(k==='fish'){
+    g='<path d="M5.6 16.4c4.2-6.4 12.4-6.4 16.6 0-4.2 6.4-12.4 6.4-16.6 0z" fill="#5fb8e8"/>'
+    + '<path d="M22.2 16.4l4.6-4.2v8.4z" fill="#48a4d6"/>'
+    + '<circle cx="10.2" cy="14.8" r="1.05" fill="#0a2b1e"/>'
+    + '<path d="M13 16.6h6.6" stroke="#c8ecfc" stroke-width="1.7" stroke-linecap="round" fill="none"/>';
+  } else if(k==='shrimp'){
+    g='<path d="M22.4 8.2c-6.2 0-11.4 4.2-11.4 9.2 0 2.1 1.3 3.3 3.2 3.3 1.1 0 1.9-.4 2.7-1.1" stroke="#f0895d" stroke-width="3.6" fill="none" stroke-linecap="round"/>'
+    + '<path d="M9.2 21.6l-3.2 3.2M9.2 21.6l-1 4.2" stroke="#f0895d" stroke-width="1.7" stroke-linecap="round" fill="none"/>'
+    + '<path d="M22.4 8.2l2.4-2.4M22.4 8.2l2.8.6" stroke="#f0a880" stroke-width="1.4" stroke-linecap="round" fill="none"/>'
+    + '<circle cx="22.8" cy="8.8" r="1.05" fill="#5a2410"/>';
+  } else {
+    g='<ellipse cx="16" cy="19.4" rx="8.2" ry="6.2" fill="#e0633f"/>'
+    + '<path d="M7.6 14.2c-2.2-2.2-4.2-2-4.8.2 1.7 1.5 3.2 1.7 4.8-.2zM24.4 14.2c2.2-2.2 4.2-2 4.8.2-1.7 1.5-3.2 1.7-4.8-.2z" fill="#e0633f"/>'
+    + '<path d="M10.4 24.6l-2.6 3.2M14.4 25.8l-1 3.6M21.6 24.6l2.6 3.2M17.6 25.8l1 3.6" stroke="#b8462a" stroke-width="1.7" stroke-linecap="round" fill="none"/>'
+    + '<circle cx="13.8" cy="17.8" r=".95" fill="#3a1a10"/><circle cx="18.2" cy="17.8" r=".95" fill="#3a1a10"/>';
+  }
+  return S+g+'</svg>';
+}
+function fmGemArt(k){
+  var m={coal:'#4a4a52', iron:'#9aa6b2', silver:'#cfd8e3', gold:'#f2c14a', gem:'#7fe3ff', none:'#5c5147'};
+  var c=m[k]||m.none;
+  var S='<svg viewBox="0 0 32 32" width="100%" height="100%">';
+  if(k==='none'){
+    return S+'<path d="M16 8.6l7 7-7 11.8-7-11.8z" fill="none" stroke="'+c+'" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+  }
+  return S+'<path d="M16 5.4l7.6 7.4-7.6 13.8-7.6-13.8z" fill="'+c+'"/>'
+    + '<path d="M16 5.4l3.9 7.4L16 26.6 12.1 12.8z" fill="#fff" opacity=".3"/>'
+    + '<path d="M8.4 12.8h15.2" stroke="#fff" stroke-width=".9" opacity=".35"/></svg>';
+}
+/* ---- 分区切换 ---- */
+function fmTabBuild(){
+  var box=$('fmTabs'), i, b;
+  if(!box) return;
+  box.innerHTML='';
+  for(i=0;i<FM_TABS.length;i++){
+    b=document.createElement('button');
+    b.className='fm-tab'+(FM.tab===FM_TABS[i].k?' on':'');
+    b.setAttribute('data-p', FM_TABS[i].k);
+    b.innerHTML=fmTabArt(FM_TABS[i].k)+'<span>'+FM_TABS[i].n+'</span>';
+    (function(k,el){ el.onclick=function(){ fmTab(k); }; })(FM_TABS[i].k, b);
+    box.appendChild(b);
+  }
+}
+function fmTab(p, silent){
+  if(!FM) return;
+  FM.tab=p;
+  var i, ps=document.querySelectorAll('#s-farm .fm-panel'), ts=document.querySelectorAll('#s-farm .fm-tab');
+  for(i=0;i<ps.length;i++) ps[i].className='fm-panel fm-in'+(ps[i].getAttribute('data-p')===p?' on':'');
+  for(i=0;i<ts.length;i++) ts[i].className='fm-tab'+(ts[i].getAttribute('data-p')===p?' on':'');
+  if(!silent){ initAudio(); sfx('click'); }
+  if(p==='pen') fmHerdBuild('pen');
+  else if(p==='pond') fmHerdBuild('pond');
+  else if(p==='fac'){ fmFacBuild(); fmFacInvBuild(); }
+  else if(p==='mine') fmMineBuild();
+  else fmBagPaint();
+  fmSave();
+}
+/* ---- 仓库 ---- */
+function fmGoodsName(k){ var c=fmCrop(k); return c?c.n:k; }
+function fmGoodsPrice(k){ var c=fmCrop(k); return c?c.price:1; }
+function fmBagCount(){
+  var n=0,k;
+  for(k in FM.bag){ if(FM.bag.hasOwnProperty(k)) n+=FM.bag[k]; }
+  return n;
+}
+function fmBagTotal(){
+  var t=0,k;
+  for(k in FM.bag){ if(FM.bag.hasOwnProperty(k)) t+=FM.bag[k]*fmGoodsPrice(k); }
+  return t;
+}
+function fmBagPaint(){
+  if(!FM) return;
+  var b=$('fmBag');
+  if(b) b.innerHTML='<span>仓 <b>'+fmBagCount()+'</b> 份 · 值 <b>'+fmBagTotal()+'</b> 金</span><button onclick="fmSellAll()">全卖</button>';
+  var f=$('facBag');
+  if(f) f.innerHTML='<span>作物库存 <b>'+fmBagCount()+'</b> 份</span><button onclick="fmSellAll()">全卖</button>';
+}
+function fmSellAll(){
+  if(!FM) return;
+  initAudio();
+  var t=fmBagTotal();
+  if(!t){ sfx('err'); fmToast('仓库还是空的'); return; }
+  FM.coin+=t; FM.bag={};
+  sfx('win'); fmToast('卖出得 '+t+' 金币');
+  fmSave(); fmBagPaint(); fmHud();
+  if(FM.tab==='fac'){ fmFacBuild(); fmFacInvBuild(); }
+}
+function fmSellOne(k){
+  if(!FM) return;
+  var n=FM.bag[k]||0;
+  if(!n) return;
+  initAudio();
+  var t=n*fmGoodsPrice(k);
+  FM.coin+=t; delete FM.bag[k];
+  sfx('win'); fmToast(fmGoodsName(k)+' × '+n+' → '+t+' 金');
+  fmSave(); fmBagPaint(); fmHud();
+  if(FM.tab==='fac'){ fmFacBuild(); fmFacInvBuild(); }
+}
+function fmLevelUp(){
+  var up=0;
+  while(FM.exp>=FM.lv*8){ FM.exp-=FM.lv*8; FM.lv++; up=1; }
+  if(up){ fmBuildSeeds(); fmHerdBuild('pen'); fmHerdBuild('pond'); }
+  return up;
+}
+/* ---- 牧场 / 鱼塘（同一套养殖状态机） ---- */
+function fmHerdList(name){ return name==='pen'?FM_ANIMALS:FM_FISH; }
+function fmHerdStore(name){ return name==='pen'?FM.pen:FM.pond; }
+function fmHerdInfo(name,k){
+  var L=fmHerdList(name), i;
+  for(i=0;i<L.length;i++){ if(L[i].k===k) return L[i]; }
+  return null;
+}
+function fmHerdBuild(name){
+  if(!FM) return;
+  var row=$(name==='pen'?'penRow':'pondRow'), shop=$(name==='pen'?'penShop':'pondShop');
+  var L=fmHerdList(name), i, d, b;
+  if(!row || !shop) return;
+  row.innerHTML='';
+  for(i=0;i<3;i++){
+    d=document.createElement('div');
+    d.className='pn-card empty';
+    (function(idx, el){ el.onclick=function(){ fmHerdClick(name, idx); }; })(i, d);
+    row.appendChild(d);
+  }
+  shop.innerHTML='';
+  for(i=0;i<L.length;i++){
+    b=document.createElement('button');
+    b.className='pn-buy'+(FM.lv<L[i].lv?' lock':'');
+    b.innerHTML='<span class="sic">'+fmHerdArt(L[i].k)+'</span><span class="stxt"><span class="snm">'+L[i].n+'</span><span class="scost">'+L[i].cost+' 金 · '+L[i].prod+' 秒</span></span>';
+    (function(k, el){ el.onclick=function(){ fmHerdBuy(name, k); }; })(L[i].k, b);
+    shop.appendChild(b);
+  }
+  for(i=0;i<3;i++) fmHerdPaint(name, i);
+}
+function fmHerdPaint(name, i){
+  var S=fmHerdStore(name), row=$(name==='pen'?'penRow':'pondRow');
+  if(!row) return;
+  var d=row.children[i];
+  if(!d) return;
+  var o=S[i], info=o?fmHerdInfo(name, o.k):null;
+  var cls='pn-card', art='', nm='空栏位', st='下方买一只放进来', pr=0, tag='';
+  if(!o){
+    cls+=' empty';
+    art='<svg viewBox="0 0 32 32" width="100%" height="100%"><path d="M16 10.4v11.2M10.4 16h11.2" stroke="rgba(255,255,255,.22)" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>';
+  } else if(info){
+    nm=info.n; art=fmHerdArt(o.k);
+    if(o.st===2){
+      var left=o.grow*1000-(Date.now()-o.at);
+      pr=1-left/(o.grow*1000); if(pr<0) pr=0; if(pr>1) pr=1;
+      st='还需 '+Math.max(0, Math.ceil(left/1000))+' 秒';
+      if(name==='pond') cls+=' wet';
+    } else if(o.st===3){
+      cls+=' ready'; st='点击收取'; pr=1; tag='<span class="pn-tag">收</span>';
+    } else {
+      cls+=' hungry'; st='投料 '+info.feed+' 金';
+    }
+  }
+  var html='<div class="pn-art">'+art+'</div><div class="pn-nm">'+nm+'</div><div class="pn-st">'+st+'</div>'
+    + '<div class="pn-bar"><i style="width:'+Math.round(pr*100)+'%"></i></div>'+tag;
+  if(d._sig!==cls+html){ d._sig=cls+html; d.className=cls; d.innerHTML=html; }
+}
+function fmHerdPaintAll(name){
+  for(var i=0;i<3;i++) fmHerdPaint(name, i);
+}
+function fmHerdClick(name, i){
+  if(!FM) return;
+  initAudio();
+  var S=fmHerdStore(name), o=S[i], now=Date.now(), info, gain;
+  if(!o){ sfx('err'); fmToast('先买一只放进来'); return; }
+  info=fmHerdInfo(name, o.k);
+  if(!info){ S[i]=null; fmHerdPaint(name, i); return; }
+  if(o.st===3){
+    gain=info.yield*info.price;
+    FM.coin+=gain; FM.exp+=1;
+    S[i]={k:o.k, st:4, at:0, grow:0};
+    sfx('win'); fmToast('+'+gain+' 金币 · 记得投料');
+    fmLevelUp(); fmSave(); fmHerdPaint(name, i); fmHud();
+    return;
+  }
+  if(o.st===4){
+    if(FM.coin<info.feed){ sfx('err'); fmToast('金币不够，投料要 '+info.feed+' 金'); return; }
+    FM.coin-=info.feed;
+    S[i]={k:o.k, st:2, at:now, grow:info.prod};
+    sfx('select'); fmToast('已投料，开始产出');
+    fmSave(); fmHerdPaint(name, i); fmHud();
+    return;
+  }
+  fmToast('还要 '+Math.max(0, Math.ceil((o.grow*1000-(now-o.at))/1000))+' 秒');
+}
+function fmHerdBuy(name, k){
+  if(!FM) return;
+  initAudio();
+  var info=fmHerdInfo(name, k), S=fmHerdStore(name), i, slot=-1;
+  if(!info) return;
+  if(FM.lv<info.lv){ sfx('err'); fmToast('Lv '+info.lv+' 解锁'+info.n); return; }
+  for(i=0;i<3;i++){ if(!S[i]){ slot=i; break; } }
+  if(slot<0){ sfx('err'); fmToast('栏位满了，先收一收'); return; }
+  if(FM.coin<info.cost){ sfx('err'); fmToast('金币不够，要 '+info.cost+' 金'); return; }
+  FM.coin-=info.cost;
+  S[slot]={k:k, st:2, at:Date.now(), grow:info.prod};
+  sfx('select'); fmToast('买下'+info.n+'，'+info.prod+' 秒后产出');
+  fmSave(); fmHerdPaint(name, slot); fmHud();
+}
+function fmHerdTick(name){
+  var S=fmHerdStore(name), i, o, changed=false;
+  for(i=0;i<3;i++){
+    o=S[i];
+    if(o && o.st===2 && Date.now()-o.at>=o.grow*1000){
+      o.st=3; changed=true; sfx('match');
+    }
+    if(FM.tab===name) fmHerdPaint(name, i);
+  }
+  return changed;
+}
+/* ---- 加工厂 ---- */
+function fmFacJob(k){
+  var i;
+  for(i=0;i<FM.fac.length;i++){ if(FM.fac[i].k===k) return FM.fac[i]; }
+  return null;
+}
+function fmFacProg(j){
+  var v=(Date.now()-j.at)/(j.dur*1000);
+  return v<0?0:(v>1?1:v);
+}
+function fmFacBuild(){
+  var g=$('facGrid');
+  if(!g || !FM) return;
+  var i, r, j, has, cls, st, html='';
+  for(i=0;i<FM_RECIPES.length;i++){
+    r=FM_RECIPES[i];
+    j=fmFacJob(r.k);
+    has=(FM.bag[r.from]||0)>=r.need;
+    cls='fac-card';
+    if(j) cls += (fmFacProg(j)>=1?' done':' busy');
+    else if(!has) cls+=' nom';
+    if(j){
+      st = fmFacProg(j)>=1 ? '点击收取' : '加工中 '+Math.max(0, Math.ceil((j.dur*1000-(Date.now()-j.at))/1000))+' 秒';
+    } else {
+      st = has ? '点一下开工' : '材料不足';
+    }
+    html+='<div class="'+cls+'" data-r="'+r.k+'">'
+      + '<div class="fac-ic">'+fmArt(r.from)+'</div>'
+      + '<div class="fac-txt">'
+      + '<div class="fac-nm">'+r.n+'</div>'
+      + '<div class="fac-rule">'+fmGoodsName(r.from)+' × <b>'+r.need+'</b> · '+r.time+' 秒 · Lv'+r.lv+'</div>'
+      + '<div class="fac-out"><span>'+st+'</span><b>'+r.price+' 金</b></div>'
+      + '<div class="fac-prog"><i style="width:'+(j?Math.round(fmFacProg(j)*100):0)+'%"></i></div>'
+      + '</div>'
+      + '</div>';
+  }
+  if(g._sig!==html){
+    g._sig=html;
+    g.innerHTML=html;
+    var cs=g.querySelectorAll('.fac-card'), k;
+    for(i=0;i<cs.length;i++){
+      k=cs[i].getAttribute('data-r');
+      (function(kk, el){ el.onclick=function(){ fmFacClick(kk); }; })(k, cs[i]);
+    }
+  }
+}
+function fmFacClick(k){
+  if(!FM) return;
+  initAudio();
+  var r=null, i;
+  for(i=0;i<FM_RECIPES.length;i++){ if(FM_RECIPES[i].k===k) r=FM_RECIPES[i]; }
+  if(!r) return;
+  var j=fmFacJob(k);
+  if(j){
+    if(fmFacProg(j)<1){ sfx('err'); fmToast('还在加工，稍等一下'); return; }
+    FM.coin+=r.price; FM.exp+=1;
+    for(i=0;i<FM.fac.length;i++){ if(FM.fac[i].k===k){ FM.fac.splice(i,1); break; } }
+    sfx('win'); fmToast(r.n+' 卖出 +'+r.price+' 金币');
+    fmLevelUp(); fmSave(); fmFacBuild(); fmFacInvBuild(); fmHud(); fmBagPaint();
+    return;
+  }
+  if(FM.lv<r.lv){ sfx('err'); fmToast('Lv '+r.lv+' 解锁'+r.n); return; }
+  if((FM.bag[r.from]||0)<r.need){ sfx('err'); fmToast(fmGoodsName(r.from)+' 不够，先去农田收一茬'); return; }
+  if(FM.fac.length>=3){ sfx('err'); fmToast('3 条产线都满了，等一条腾出来'); return; }
+  FM.bag[r.from]-=r.need;
+  if(!FM.bag[r.from]) delete FM.bag[r.from];
+  FM.fac.push({k:k, at:Date.now(), dur:r.time});
+  sfx('select'); fmToast('开工：'+r.n+'，'+r.time+' 秒');
+  fmSave(); fmFacBuild(); fmFacInvBuild(); fmBagPaint();
+}
+function fmFacInvBuild(){
+  var box=$('facInv');
+  if(!box || !FM) return;
+  var i, k, html='';
+  for(i=0;i<FM_CROPS.length;i++){
+    k=FM_CROPS[i].k;
+    if(!FM.bag[k]) continue;
+    html+='<div class="or" data-k="'+k+'"><span>'+FM_CROPS[i].n+' × '+FM.bag[k]+'</span><b>'+FM_CROPS[i].price+' 金</b></div>';
+  }
+  if(!html) html='<div class="or"><span>仓库空空</span><b>去农田收一茬</b></div>';
+  if(box._sig===html) return;
+  box._sig=html;
+  box.innerHTML=html;
+  var os=box.querySelectorAll('.or[data-k]');
+  for(i=0;i<os.length;i++){
+    (function(el){ el.onclick=function(){ fmSellOne(el.getAttribute('data-k')); }; })(os[i]);
+  }
+}
+function fmFacTick(){
+  var changed=false, i, j;
+  for(i=0;i<FM.fac.length;i++){
+    j=FM.fac[i];
+    if(!j.done && fmFacProg(j)>=1){ j.done=1; changed=true; sfx('match'); }
+  }
+  if(FM.tab==='fac') fmFacBuild();
+  return changed;
+}
+/* ---- 矿洞 ---- */
+function fmMineCells(){
+  var a=[], i;
+  for(i=0;i<FM_MN_N;i++) a.push({d:0, ore:null});
+  return a;
+}
+function fmMineNew(){
+  return {d:1, cells:fmMineCells(), stam:FM_STAM_MAX, stamAt:Date.now(), gain:0};
+}
+function fmMineRoll(d){
+  var w=[28, 20+3*(d-1), 10+3*(d-1), 6+2*(d-1), 2+(d-1), Math.max(6, 34-7*(d-1))];
+  var tot=0, i, r, acc=0;
+  for(i=0;i<w.length;i++) tot+=w[i];
+  r=Math.random()*tot;
+  for(i=0;i<FM_ORES.length;i++){
+    acc+=w[i];
+    if(r<acc) return FM_ORES[i];
+  }
+  return null;
+}
+function fmMineBuild(){
+  var g=$('fmMnGrid'), i;
+  if(!g || !FM) return;
+  g.innerHTML='';
+  g._sig='';
+  for(i=0;i<FM_MN_N;i++){
+    var d=document.createElement('div');
+    d.className='mn-cell';
+    (function(idx, el){ el.onclick=function(){ fmMineDig(idx); }; })(i, d);
+    g.appendChild(d);
+  }
+  fmMinePaint();
+  fmMineOrePaint();
+}
+function fmMinePaint(){
+  var g=$('fmMnGrid'), m=FM&&FM.mine;
+  if(!g || !m) return;
+  var i, c, el, cls, inner, dug=0;
+  for(i=0;i<FM_MN_N;i++){
+    el=g.children[i];
+    if(!el) continue;
+    c=m.cells[i]||{d:0};
+    if(c.d) dug++;
+    cls='mn-cell'+(c.d?' out':'')+(m.stam<=0 && !c.d?' nostam':'');
+    if(c.d){
+      inner=c.ore ? '<div class="mn-gem">'+fmGemArt(c.ore)+'</div>'
+                  : '<div class="mn-gem" style="opacity:.4">'+fmGemArt('none')+'</div>';
+    } else {
+      inner='<div class="mn-gem" style="opacity:.16">'+fmGemArt('none')+'</div>';
+    }
+    if(el._sig!==cls+inner){ el._sig=cls+inner; el.className=cls; el.innerHTML=inner; }
+  }
+  var dd=$('fmMnD'); if(dd) dd.textContent=m.d;
+  var ss=$('fmMnStam'); if(ss) ss.textContent=m.stam+' / '+FM_STAM_MAX;
+}
+function fmMineOrePaint(){
+  var box=$('fmMnOre'), m=FM&&FM.mine;
+  if(!box || !m) return;
+  var i, dug=0, html='';
+  for(i=0;i<FM_MN_N;i++){ if(m.cells[i] && m.cells[i].d) dug++; }
+  html+='<div class="or"><span>本层已挖</span><b>'+dug+' / '+FM_MN_N+'</b></div>';
+  html+='<div class="or"><span>累计进账</span><b>'+m.gain+' 金</b></div>';
+  for(i=0;i<FM_ORES.length;i++){
+    html+='<div class="or"><span>'+FM_ORES[i].n+'</span><b>'+FM_ORES[i].price+' 金</b></div>';
+  }
+  if(box._sig!==html){ box._sig=html; box.innerHTML=html; }
+  var b=$('fmMnBag');
+  if(b) b.innerHTML='<span>第 <b>'+m.d+'</b> 层 · 越深矿越富</span>';
+}
+function fmMineDig(i){
+  if(!FM) return;
+  initAudio();
+  var m=FM.mine, c=m.cells[i];
+  if(c && c.d){ sfx('err'); fmToast('这块已经挖开了'); return; }
+  if(m.stam<=0){
+    sfx('err');
+    fmToast('体力不足，' + Math.max(1, Math.ceil((FM_STAM_MS-(Date.now()-m.stamAt))/1000)) + ' 秒后回 1 点');
+    return;
+  }
+  if(m.stam>=FM_STAM_MAX) m.stamAt=Date.now();
+  m.stam--;
+  var ore=fmMineRoll(m.d);
+  m.cells[i]={d:1, ore:ore?ore.k:null};
+  if(ore){
+    FM.coin+=ore.price; m.gain+=ore.price;
+    sfx('win'); fmToast('挖到'+ore.n+' +'+ore.price+' 金币');
+  } else {
+    sfx('flip'); fmToast('这一格是空的');
+  }
+  var dug=0, j;
+  for(j=0;j<FM_MN_N;j++){ if(m.cells[j] && m.cells[j].d) dug++; }
+  if(dug>=FM_MN_N){
+    m.d++;
+    m.cells=fmMineCells();
+    fmToast('挖穿第 '+(m.d-1)+' 层，进入第 '+m.d+' 层，矿更富了');
+    fmSave(); fmMineBuild(); fmHud();
+    return;
+  }
+  fmSave(); fmMinePaint(); fmMineOrePaint(); fmHud();
+}
+function fmMineTick(){
+  if(!FM || !FM.mine) return false;
+  var m=FM.mine, ch=false, n, add;
+  if(m.stam>=FM_STAM_MAX){
+    m.stamAt=Date.now();
+  } else {
+    n=Math.floor((Date.now()-m.stamAt)/FM_STAM_MS);
+    if(n>0){
+      add=Math.min(n, FM_STAM_MAX-m.stam);
+      m.stam+=add;
+      m.stamAt = (m.stam>=FM_STAM_MAX) ? Date.now() : m.stamAt+n*FM_STAM_MS;
+      ch=true;
+    }
+  }
+  if(FM.tab==='mine') fmMinePaint();
+  return ch;
+}
+
 </script>
 <script>
-if('serviceWorker' in navigator && /^https?:/.test(location.protocol)){
-  window.addEventListener('load',function(){
+(function(){ if(!('serviceWorker' in navigator)) return;
+  window.addEventListener('load', function(){
     navigator.serviceWorker.register('sw.js').then(function(reg){
-      reg.update();
-      setInterval(function(){ reg.update(); }, 60000);
+      setInterval(function(){ try{ reg.update(); }catch(e){} }, 60000);
     }).catch(function(){});
   });
-}
+})();
 </script>
 </body>
 </html>
