@@ -766,17 +766,27 @@ body.pic .fm-seed .scost{display:none}
 .wd-btn svg{width:3.1vmin;height:3.1vmin;margin-right:.8vmin;display:block}
 .wd-btn:active{background:rgba(255,255,255,.18)}
 .wd-btn.gold{background:-webkit-linear-gradient(#ffd76a,#eaa61d);background:linear-gradient(#ffd76a,#eaa61d);border-color:rgba(255,255,255,.4);color:#4a2c00;font-weight:800}
-.wd-map{position:absolute;top:0;left:0;right:0;bottom:0;overflow:hidden}
-.wd-svg{position:absolute;top:0;left:0;width:100%;height:100%;display:block}
-.poi{position:absolute;width:24vmin;margin:0;padding:0;border:0;background:transparent;z-index:8;-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%);-webkit-appearance:none;appearance:none;font-family:inherit;text-align:center}
-.poi-art{width:23vmin;height:17vmin;margin:0 auto;position:relative}
+.wd-3d{position:absolute;left:0;right:0;top:0;bottom:0;overflow:hidden;-webkit-perspective:1400px;perspective:1400px;-webkit-perspective-origin:50% 38%;perspective-origin:50% 38%}
+.wd-sky{position:absolute;left:0;right:0;top:0;height:44%;background:-webkit-linear-gradient(#11374b,#22606a 42%,#3f8a63);background:linear-gradient(#11374b,#22606a 42%,#3f8a63);z-index:0}
+.wd-fog{position:absolute;left:0;right:0;top:0;height:31%;z-index:5;pointer-events:none;background:-webkit-linear-gradient(rgba(17,55,75,.96),rgba(19,62,72,.82) 34%,rgba(22,70,74,.42) 68%,rgba(22,70,74,0));background:linear-gradient(rgba(17,55,75,.96),rgba(19,62,72,.82) 34%,rgba(22,70,74,.42) 68%,rgba(22,70,74,0))}
+.wd-horizon{position:absolute;left:0;right:0;top:0;height:42%;z-index:1;pointer-events:none}
+.wd-horizon svg{width:100%;height:100%;display:block}
+.wd-cam{position:absolute;left:50%;top:60%;width:0;height:0;z-index:2;-webkit-transform-style:preserve-3d;transform-style:preserve-3d;-webkit-transform:rotateX(var(--rx,46deg)) rotateZ(var(--rz,0deg));transform:rotateX(var(--rx,46deg)) rotateZ(var(--rz,0deg));-webkit-transition:-webkit-transform 1s cubic-bezier(.2,.9,.25,1);transition:transform 1s cubic-bezier(.2,.9,.25,1)}
+.wd-cam.drag{-webkit-transition:none;transition:none}
+.wd-ground{position:absolute;left:-84vmin;top:-62vmin;width:168vmin;height:124vmin;-webkit-transform-style:preserve-3d;transform-style:preserve-3d;-webkit-transform:translateZ(-1px);transform:translateZ(-1px)}
+.wd-gsvg{width:100%;height:100%;display:block}
+#wdPois{position:absolute;left:-84vmin;top:-62vmin;width:168vmin;height:124vmin;-webkit-transform-style:preserve-3d;transform-style:preserve-3d}
+.poi-wrap{position:absolute;width:0;height:0;-webkit-transform-style:preserve-3d;transform-style:preserve-3d}
+.poi-shadow{position:absolute;left:-13vmin;bottom:-1.4vmin;width:26vmin;height:8.5vmin;border-radius:50%;background:-webkit-radial-gradient(50% 50%,rgba(2,12,7,.55),rgba(2,12,7,.22) 52%,rgba(2,12,7,0) 76%);background:radial-gradient(50% 50%,rgba(2,12,7,.55),rgba(2,12,7,.22) 52%,rgba(2,12,7,0) 76%);pointer-events:none}
+.poi{position:absolute;left:-13vmin;bottom:0;width:26vmin;margin:0;padding:0;border:0;background:transparent;-webkit-transform-origin:50% 100%;transform-origin:50% 100%;-webkit-transform:rotateX(var(--nrx,-46deg));transform:rotateX(var(--nrx,-46deg));-webkit-appearance:none;appearance:none;font-family:inherit;text-align:center;z-index:3}
+.poi-art{width:26vmin;height:19vmin;margin:0 auto .2vmin;position:relative;-webkit-filter:drop-shadow(0 .5vmin .8vmin rgba(0,0,0,.5));filter:drop-shadow(0 .5vmin .8vmin rgba(0,0,0,.5))}
 .poi-art svg{width:100%;height:100%;display:block;overflow:visible}
-.poi-nm{display:inline-block;margin-top:.2vmin;padding:.5vmin 1.6vmin;border-radius:2vmin;background:rgba(6,26,17,.86);border:.16vmin solid rgba(246,196,83,.5);color:#ffe9b8;font-size:1.95vmin;font-weight:700;letter-spacing:.06vmin;white-space:nowrap;box-shadow:0 .5vmin 1.4vmin rgba(0,0,0,.5)}
-.poi-sub{display:block;margin-top:.4vmin;font-size:1.5vmin;color:#8fc9a8;letter-spacing:.04vmin}
-.poi:active .poi-art{-webkit-transform:scale(.94);transform:scale(.94)}
-.poi-ring{position:absolute;left:50%;bottom:-.6vmin;width:15vmin;height:15vmin;margin-left:-7.5vmin;border-radius:50%;border:.3vmin solid rgba(246,196,83,.28);z-index:-1;-webkit-animation:poiPulse 2.6s ease-in-out infinite;animation:poiPulse 2.6s ease-in-out infinite}
-@-webkit-keyframes poiPulse{0%,100%{opacity:.28;-webkit-transform:scale(.94)}50%{opacity:.7;-webkit-transform:scale(1.06)}}
-@keyframes poiPulse{0%,100%{opacity:.28;transform:scale(.94)}50%{opacity:.7;transform:scale(1.06)}}
+.poi-nm{display:block;margin-top:0;width:-webkit-max-content;width:max-content;margin:0 auto;padding:.45vmin 1.5vmin;border-radius:2vmin;background:rgba(6,26,17,.92);border:.16vmin solid rgba(246,196,83,.55);color:#ffe9b8;font-size:2vmin;font-weight:800;letter-spacing:.06vmin;white-space:nowrap;box-shadow:0 .4vmin 1.2vmin rgba(0,0,0,.5)}
+.poi-sub{display:block;width:-webkit-max-content;width:max-content;margin:.35vmin auto 0;padding:.14vmin .8vmin;border-radius:1vmin;background:rgba(6,26,17,.66);font-size:1.5vmin;color:#a9dcc0;letter-spacing:.04vmin;white-space:nowrap}
+.poi:active{-webkit-transform:rotateX(var(--nrx,-46deg)) scale(.94);transform:rotateX(var(--nrx,-46deg)) scale(.94)}
+.wd-reset{position:absolute;right:2.2vmin;bottom:24.5vmin;z-index:13;width:7.8vmin;height:7.8vmin;border-radius:2.6vmin;background:rgba(255,255,255,.09);border:.18vmin solid rgba(255,255,255,.22);color:#cdebd8;display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;-webkit-box-pack:center;justify-content:center;-webkit-appearance:none;appearance:none}
+.wd-reset svg{width:4.6vmin;height:4.6vmin;display:block}
+.wd-reset:active{background:rgba(255,255,255,.2)}
 #wSheet{position:absolute;left:0;right:0;bottom:0;max-height:78vmin;background:-webkit-linear-gradient(rgba(8,27,18,.995),rgba(5,18,12,.999));background:linear-gradient(rgba(8,27,18,.995),rgba(5,18,12,.999));border-top:.3vmin solid rgba(246,196,83,.55);border-radius:3vmin 3vmin 0 0;z-index:40;display:none;padding:2.2vmin 3.2vmin 3vmin;overflow-y:auto;-webkit-overflow-scrolling:touch;box-shadow:0 -1.4vmin 4vmin rgba(0,0,0,.55)}
 #wSheet.on{display:block}
 .ws-hd{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;margin-bottom:1.8vmin}
@@ -795,8 +805,8 @@ body.pic .fm-seed .scost{display:none}
 .backWorld:active{background:rgba(255,255,255,.2)}
 .wd-tip{position:absolute;left:50%;bottom:2.2vmin;-webkit-transform:translateX(-50%);transform:translateX(-50%);z-index:12;font-size:1.8vmin;color:#9fd3b6;background:rgba(6,26,17,.8);padding:.8vmin 2.2vmin;border-radius:2vmin;border:.15vmin solid rgba(255,255,255,.12);white-space:nowrap}
 body.pic .poi-nm,body.pic .poi-sub,body.pic .wd-logo,body.pic .wd-tip,body.pic .ws-t,body.pic .ws-sub,body.pic .ws-it span{display:none}
-body.pic .poi-art{width:27vmin;height:20vmin}
-body.pic .poi{width:28vmin}
+body.pic .poi-art{width:26vmin;height:19vmin}
+body.pic .poi{width:27vmin;left:-13.5vmin}
 </style>
 <link rel="icon" type="image/png" href="appicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="appicon-180.png">
@@ -825,60 +835,82 @@ body.pic .poi{width:28vmin}
 </div>
 
 <div class="screen on" id="s-world">
-  <div class="wd-map">
-    <svg class="wd-svg" viewBox="0 0 1000 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#2a6480"/><stop offset=".55" stop-color="#4a8f8a"/><stop offset="1" stop-color="#7cbb8c"/>
-        </linearGradient>
-        <linearGradient id="grd" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#519459"/><stop offset=".4" stop-color="#3d7c48"/><stop offset="1" stop-color="#215130"/>
-        </linearGradient>
-        <linearGradient id="pond" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#69c2dc"/><stop offset="1" stop-color="#2a7a97"/>
-        </linearGradient>
-        <radialGradient id="sun" cx=".5" cy=".5" r=".5">
-          <stop offset="0" stop-color="#fff0bd" stop-opacity=".9"/><stop offset="1" stop-color="#fff0bd" stop-opacity="0"/>
-        </radialGradient>
-      </defs>
-      <rect x="0" y="0" width="1000" height="720" fill="url(#sky)"/>
-      <circle cx="748" cy="72" r="170" fill="url(#sun)"/>
-      <g fill="#eaf6f8" opacity=".3">
-        <ellipse cx="168" cy="80" rx="74" ry="25"/><ellipse cx="222" cy="70" rx="48" ry="19"/>
-        <ellipse cx="470" cy="52" rx="60" ry="20"/><ellipse cx="516" cy="44" rx="38" ry="15"/>
-        <ellipse cx="862" cy="176" rx="46" ry="15"/>
-      </g>
-      <path d="M0 302 L118 172 L228 252 L332 150 L452 268 L562 182 L692 276 L802 166 L902 250 L1000 192 L1000 442 L0 442 Z" fill="#1e4f36" opacity=".78"/>
-      <path d="M0 344 L142 236 L262 312 L392 216 L522 324 L652 234 L782 320 L902 246 L1000 316 L1000 470 L0 470 Z" fill="#276149" opacity=".92"/>
-      <ellipse cx="500" cy="432" rx="540" ry="42" fill="#8fd7b0" opacity=".12"/>
-      <path d="M0 386 Q250 366 500 382 T1000 372 L1000 720 L0 720 Z" fill="url(#grd)"/>
-      <g stroke="#579a62" stroke-width="2.2" opacity=".3" fill="none">
-        <path d="M0 446 Q250 426 500 442 T1000 432"/>
-        <path d="M0 512 Q250 492 500 508 T1000 498"/>
-        <path d="M0 588 Q250 568 500 584 T1000 574"/>
-        <path d="M0 668 Q250 648 500 664 T1000 654"/>
-      </g>
-      <ellipse cx="88" cy="676" rx="76" ry="32" fill="url(#pond)"/>
-      <ellipse cx="88" cy="668" rx="54" ry="18" fill="#9fe0f0" opacity=".3"/>
-      <path d="M30 452 Q500 428 970 452" stroke="#c9b189" stroke-width="20" fill="none" stroke-linecap="round" opacity=".92"/>
-      <path d="M30 452 Q500 428 970 452" stroke="#e6d6b6" stroke-width="4" fill="none" stroke-linecap="round" opacity=".32"/>
-      <path d="M500 444 C486 486 512 512 500 560" stroke="#c9b189" stroke-width="14" fill="none" stroke-linecap="round" opacity=".85"/>
-      <g>
-        <g transform="translate(96,336)"><rect x="-3.2" y="6" width="6.4" height="17" fill="#4a3a24"/><circle cx="0" cy="0" r="16" fill="#2b6739"/><circle cx="-8" cy="-8" r="10" fill="#348049"/></g>
-        <g transform="translate(148,312)"><rect x="-2.6" y="5" width="5.2" height="14" fill="#4a3a24"/><circle cx="0" cy="0" r="12" fill="#29603a"/></g>
-        <g transform="translate(268,352)"><rect x="-2.8" y="5.6" width="5.6" height="15" fill="#4a3a24"/><circle cx="0" cy="0" r="13" fill="#2d6b3d"/></g>
-        <g transform="translate(930,340)"><rect x="-3.2" y="6" width="6.4" height="17" fill="#4a3a24"/><circle cx="0" cy="0" r="16" fill="#2b6739"/><circle cx="8" cy="-9" r="10" fill="#348049"/></g>
-        <g transform="translate(872,308)"><rect x="-2.6" y="5" width="5.2" height="14" fill="#4a3a24"/><circle cx="0" cy="0" r="12" fill="#29603a"/></g>
-        <g transform="translate(238,700)"><rect x="-3" y="6" width="6" height="15" fill="#4a3a24"/><circle cx="0" cy="0" r="14" fill="#2b6739"/></g>
-        <g transform="translate(700,706)"><rect x="-3" y="6" width="6" height="15" fill="#4a3a24"/><circle cx="0" cy="0" r="14" fill="#2b6739"/><circle cx="-8" cy="-8" r="9" fill="#327c45"/></g>
-        <g transform="translate(956,690)"><rect x="-2.8" y="5.6" width="5.6" height="15" fill="#4a3a24"/><circle cx="0" cy="0" r="13" fill="#2d6b3d"/></g>
-      </g>
-      <g opacity=".45" fill="#28603a">
-        <circle cx="318" cy="654" r="24"/><circle cx="344" cy="670" r="18"/>
-        <circle cx="626" cy="640" r="22"/><circle cx="650" cy="656" r="16"/>
-      </g>
-    </svg>
-    <div id="wdPois"></div>
+  <div class="wd-3d" id="wd3d">
+    <div class="wd-sky"></div>
+    <div class="wd-fog" aria-hidden="true"></div>
+    <div class="wd-horizon" aria-hidden="true">
+      <svg viewBox="0 0 1000 260" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="hzn" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2a6480" stop-opacity="0"/><stop offset="1" stop-color="#1d4f3c" stop-opacity=".95"/>
+          </linearGradient>
+        </defs>
+        <path d="M0 190 L96 92 L182 158 L268 66 L372 176 L470 96 L560 168 L664 78 L768 172 L868 104 L1000 168 L1000 260 L0 260 Z" fill="#173f2c" opacity=".55"/>
+        <path d="M0 218 L120 150 L240 206 L356 132 L480 212 L600 148 L724 210 L844 158 L1000 208 L1000 260 L0 260 Z" fill="#123527" opacity=".8"/>
+        <rect x="0" y="200" width="1000" height="60" fill="url(#hzn)"/>
+      </svg>
+    </div>
+    <div class="wd-cam" id="wdCam">
+      <div class="wd-ground">
+        <svg class="wd-gsvg" viewBox="0 0 1200 900" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="gbase" x1="0" y1="0" x2=".3" y2="1">
+              <stop offset="0" stop-color="#5aa063"/><stop offset=".45" stop-color="#43804e"/><stop offset="1" stop-color="#2b5f39"/>
+            </linearGradient>
+            <radialGradient id="gfade" cx=".5" cy=".5" r=".62">
+              <stop offset=".62" stop-color="#0a2418" stop-opacity="0"/><stop offset="1" stop-color="#0a2418" stop-opacity=".85"/>
+            </radialGradient>
+            <linearGradient id="gpond" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#7fd0e4"/><stop offset="1" stop-color="#2d7d9c"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="1200" height="900" fill="url(#gbase)"/>
+          <g opacity=".5" fill="#3c7849">
+            <ellipse cx="150" cy="150" rx="180" ry="120"/>
+            <ellipse cx="1080" cy="180" rx="200" ry="130"/>
+            <ellipse cx="1050" cy="820" rx="230" ry="140"/>
+            <ellipse cx="120" cy="790" rx="200" ry="130"/>
+            <ellipse cx="600" cy="60" rx="260" ry="90"/>
+          </g>
+          <g opacity=".38" fill="#2e6b3c">
+            <ellipse cx="80" cy="120" rx="130" ry="90"/><ellipse cx="1120" cy="140" rx="140" ry="95"/>
+            <ellipse cx="1110" cy="860" rx="150" ry="100"/><ellipse cx="70" cy="840" rx="150" ry="100"/>
+          </g>
+          <g stroke="#66ab6e" stroke-width="2.4" opacity=".22" fill="none">
+            <ellipse cx="600" cy="450" rx="470" ry="330"/>
+            <ellipse cx="600" cy="450" rx="360" ry="245"/>
+            <ellipse cx="600" cy="450" rx="240" ry="160"/>
+          </g>
+          <path d="M40 470 Q320 436 600 458 T1160 452" stroke="#cdb692" stroke-width="27" fill="none" stroke-linecap="round" opacity=".95"/>
+          <path d="M40 470 Q320 436 600 458 T1160 452" stroke="#e5d4b4" stroke-width="6" fill="none" stroke-linecap="round" opacity=".4"/>
+          <path d="M600 450 Q580 560 604 660" stroke="#cdb692" stroke-width="26" fill="none" stroke-linecap="round" opacity=".85"/>
+          <path d="M600 268 Q604 200 600 150" stroke="#cdb692" stroke-width="22" fill="none" stroke-linecap="round" opacity=".8"/>
+          <ellipse cx="1000" cy="742" rx="128" ry="72" fill="url(#gpond)"/>
+          <ellipse cx="1000" cy="734" rx="92" ry="44" fill="#a8e4f0" opacity=".3"/>
+          <ellipse cx="184" cy="748" rx="86" ry="48" fill="url(#gpond)"/>
+          <ellipse cx="184" cy="742" rx="58" ry="28" fill="#a8e4f0" opacity=".28"/>
+          <g>
+            <g transform="translate(72,300)"><circle cx="0" cy="0" r="26" fill="#234f31" opacity=".55"/><circle cx="0" cy="-4" r="20" fill="#2f6d3e"/><circle cx="-6" cy="-10" r="13" fill="#3a8149"/></g>
+            <g transform="translate(140,258)"><circle cx="0" cy="0" r="22" fill="#234f31" opacity=".5"/><circle cx="0" cy="-3" r="16" fill="#2d6839"/></g>
+            <g transform="translate(206,318)"><circle cx="0" cy="0" r="20" fill="#234f31" opacity=".5"/><circle cx="0" cy="-3" r="15" fill="#316f3f"/></g>
+            <g transform="translate(1128,296)"><circle cx="0" cy="0" r="26" fill="#234f31" opacity=".55"/><circle cx="0" cy="-4" r="20" fill="#2f6d3e"/><circle cx="6" cy="-10" r="13" fill="#3a8149"/></g>
+            <g transform="translate(1064,250)"><circle cx="0" cy="0" r="22" fill="#234f31" opacity=".5"/><circle cx="0" cy="-3" r="16" fill="#2d6839"/></g>
+            <g transform="translate(330,782)"><circle cx="0" cy="0" r="24" fill="#234f31" opacity=".5"/><circle cx="0" cy="-3" r="18" fill="#2e6b3c"/></g>
+            <g transform="translate(430,828)"><circle cx="0" cy="0" r="20" fill="#234f31" opacity=".5"/><circle cx="0" cy="-3" r="15" fill="#316f3f"/></g>
+            <g transform="translate(760,806)"><circle cx="0" cy="0" r="24" fill="#234f31" opacity=".5"/><circle cx="0" cy="-3" r="18" fill="#2e6b3c"/><circle cx="-8" cy="-9" r="11" fill="#3a8149"/></g>
+            <g transform="translate(866,842)"><circle cx="0" cy="0" r="19" fill="#234f31" opacity=".5"/><circle cx="0" cy="-3" r="14" fill="#316f3f"/></g>
+          </g>
+          <g fill="#5fa869" opacity=".5">
+            <circle cx="470" cy="596" r="4"/><circle cx="486" cy="612" r="3"/><circle cx="452" cy="620" r="3.4"/>
+            <circle cx="726" cy="380" r="4"/><circle cx="742" cy="398" r="3"/><circle cx="708" cy="402" r="3.4"/>
+            <circle cx="380" cy="372" r="3.4"/><circle cx="396" cy="356" r="3"/>
+          </g>
+          <rect x="0" y="0" width="1200" height="900" fill="url(#gfade)"/>
+        </svg>
+      </div>
+      <div id="wdPois"></div>
+    </div>
+  </div>
   </div>
   <div class="wd-hud">
     <div class="wd-logo">小游戏<em>世界</em></div>
@@ -886,7 +918,8 @@ body.pic .poi{width:28vmin}
     <div class="wd-sp"></div>
     <button class="wd-btn" id="wdAll"><span class="wdb-ic"></span>全部 29 款</button>
   </div>
-  <div class="wd-tip">点地块进入玩法，游戏里可随时回来</div>
+  <button class="wd-reset" id="wdReset" aria-label="回正视角"></button>
+  <div class="wd-tip">拖动可转视角 · 点地块进入玩法</div>
 </div>
 
 <div id="wSheet">
@@ -3292,7 +3325,7 @@ function goto(name, force){
   for(var i=0;i<screens.length;i++) $(screens[i]).className = 'screen';
   $('s-'+name).className = 'screen on';
   current = name;
-  if(name === 'world'){ wdSync(); wdSheetClose(); }
+  if(name === 'world'){ wdSync(); wdSheetClose(); wdEnter(); }
   if(name === 'farm'){ fmInit(); }
   else if(name === 'ddz'){ newGame(); }
   else if(name === 'gomoku'){ gomokuInit(); }
@@ -8932,12 +8965,12 @@ function fmMineTick(){
 
 /* ==================== 世界地图 ==================== */
 var WD_POI = [
-  {k:'card',   n:'牌馆',   s:'斗地主 · 麻将 · 21 点', x:15, y:44},
-  {k:'tower',  n:'智塔',   s:'益智 9 款',            x:50, y:40},
-  {k:'board',  n:'棋苑',   s:'棋类 6 款',            x:85, y:44},
-  {k:'farm',   n:'开心农场', s:'种田 · 养殖 · 挖矿',  x:15, y:76},
-  {k:'arcade', n:'街机厅', s:'街机 7 款',            x:79, y:76},
-  {k:'plaza',  n:'广场',   s:'全部游戏',             x:50, y:72}
+  {k:'card',   n:'牌馆',   s:'斗地主 · 麻将 · 21 点', x:24.7, y:21.5},
+  {k:'tower',  n:'智塔',   s:'益智 9 款',            x:50, y:19},
+  {k:'board',  n:'棋苑',   s:'棋类 6 款',            x:75.3, y:21.5},
+  {k:'farm',   n:'开心农场', s:'种田 · 养殖 · 挖矿',  x:25.3, y:76.4},
+  {k:'arcade', n:'街机厅', s:'街机 7 款',            x:72.6, y:76.4},
+  {k:'plaza',  n:'广场',   s:'全部游戏',             x:50, y:68}
 ];
 var WD_SETS = {
   farm:  ['farm'],
@@ -9022,23 +9055,73 @@ function wdArt(k){
   }
   return S + g + '</svg>';
 }
+var WDC = {rx:46, rz:0, on:false, moved:false, block:0};
+function wdCam(rx, rz, anim){
+  var cam = $('wdCam'); if(!cam) return;
+  WDC.rx = rx; WDC.rz = rz;
+  cam.className = anim ? 'wd-cam' : 'wd-cam drag';
+  cam.style.setProperty('--rx', rx.toFixed(2)+'deg');
+  cam.style.setProperty('--nrx', (-rx).toFixed(2)+'deg');
+  cam.style.setProperty('--rz', rz.toFixed(2)+'deg');
+}
+function wdEnter(){
+  var cam = $('wdCam'); if(!cam) return;
+  cam.className = 'wd-cam drag';
+  cam.style.setProperty('--rx','78deg');
+  cam.style.setProperty('--nrx','-78deg');
+  cam.style.setProperty('--rz','0deg');
+  WDC.rx = 78; WDC.rz = 0;
+  setTimeout(function(){ wdCam(46, 0, true); }, 60);
+}
+function wdBindDrag(){
+  var box = $('wd3d'); if(!box || box.getAttribute('data-drag')==='1') return;
+  box.setAttribute('data-drag','1');
+  var sx=0, sy=0, srx=0, srz=0;
+  function begin(x,y){ WDC.on=true; WDC.moved=false; sx=x; sy=y; srx=WDC.rx; srz=WDC.rz; }
+  function move(x,y){
+    if(!WDC.on) return false;
+    var dx=x-sx, dy=y-sy;
+    if(!WDC.moved && (Math.abs(dx)+Math.abs(dy))>9) WDC.moved=true;
+    if(!WDC.moved) return false;
+    var rx = Math.max(26, Math.min(70, srx + dy*0.20));
+    var rz = Math.max(-20, Math.min(20, srz + dx*0.07));
+    wdCam(rx, rz, false);
+    return true;
+  }
+  function end(){ WDC.on=false; if(WDC.moved) WDC.block = Date.now()+260; }
+  box.addEventListener('touchstart', function(e){
+    if(e.touches.length===1) begin(e.touches[0].clientX, e.touches[0].clientY);
+  }, false);
+  box.addEventListener('touchmove', function(e){
+    if(e.touches.length!==1) return;
+    if(move(e.touches[0].clientX, e.touches[0].clientY)) e.preventDefault();
+  }, {passive:false});
+  box.addEventListener('touchend', end, false);
+  box.addEventListener('touchcancel', end, false);
+  box.addEventListener('mousedown', function(e){ begin(e.clientX, e.clientY); }, false);
+  box.addEventListener('mousemove', function(e){ move(e.clientX, e.clientY); }, false);
+  box.addEventListener('mouseup', end, false);
+  box.addEventListener('mouseleave', end, false);
+}
 function wdRender(){
   var box = $('wdPois'); if(!box || box.getAttribute('data-done')==='1') return;
   var html = '';
   for(var i=0;i<WD_POI.length;i++){
     var p = WD_POI[i];
-    html += '<button class="poi" data-poi="'+p.k+'" style="left:'+p.x+'%;top:'+p.y+'%">'
+    html += '<div class="poi-wrap" style="left:'+p.x+'%;top:'+p.y+'%">'
+      + '<span class="poi-shadow"></span>'
+      + '<button class="poi" data-poi="'+p.k+'">'
       + '<span class="poi-art">'+wdArt(p.k)+'</span>'
       + '<span class="poi-nm">'+p.n+'</span>'
       + '<span class="poi-sub">'+p.s+'</span>'
-      + '</button>';
+      + '</button></div>';
   }
   box.innerHTML = html;
   box.setAttribute('data-done','1');
   var bs = box.querySelectorAll('.poi');
   for(var j=0;j<bs.length;j++){
     (function(b){
-      b.onclick = function(){ initAudio(); sfx('click'); wdOpen(b.getAttribute('data-poi')); };
+      b.onclick = function(){ if(Date.now() < WDC.block) return; initAudio(); sfx('click'); wdOpen(b.getAttribute('data-poi')); };
     })(bs[j]);
   }
 }
@@ -9086,8 +9169,12 @@ function wdOpen(k){
 function wdBoot(){
   wdRender();
   wdSync();
+  wdBindDrag();
+  var rs = $('wdReset');
+  if(rs){ rs.innerHTML = (ICON && ICON.refresh) ? ICON.refresh : ''; rs.onclick = function(){ sfx('click'); wdCam(46,0,true); }; }
   var all = $('wdAll');
   if(all) all.onclick = function(){ initAudio(); sfx('click'); goto('lobby', 1); };
+  wdEnter();
   var x = $('wsClose');
   if(x) x.onclick = function(){ sfx('click'); wdSheetClose(); };
   var ci = $('wdCoin'); if(ci) ci.onclick = function(){ sfx('click'); goto('farm'); };
@@ -9099,9 +9186,11 @@ function wdBoot(){
 if(document.getElementById('wdPois')) wdBoot();
 </script>
 <script>
-(function(){ if(!('serviceWorker' in navigator)) return;
+(function(){
+  if(!('serviceWorker' in navigator)) return;
   window.addEventListener('load', function(){
     navigator.serviceWorker.register('sw.js').then(function(reg){
+      try{ reg.update(); }catch(e){}
       setInterval(function(){ try{ reg.update(); }catch(e){} }, 60000);
     }).catch(function(){});
   });
