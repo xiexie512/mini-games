@@ -1,6 +1,6 @@
 /* 小游戏合集：离线缓存（network-first）
    有网就永远拿最新版，断网自动回退到上次缓存的整份页面 */
-var CACHE = 'minigames-v24';
+var CACHE = 'minigames-v25';
 var ASSETS = ['./', './index.html', './appicon.png', './appicon-180.png'];
 
 self.addEventListener('install', function (e) {
