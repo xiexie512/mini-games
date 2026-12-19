@@ -2894,7 +2894,7 @@ function ldAi(){
     } else {
       sc += dist*0.12;               /* 整体推进 */
       if(dist>=lead) sc+=3;          /* 走最前面的棋子 */
-      if(would>=LD_GOAL) sc+=50;     /* 直接到家 */
+      if(would>=LD_GOAL) sc+=(DIFF===2?60:50);   /* 直接到家 */
       else if(would>=LD_GOAL-6) sc+=13;
     }
     var ct=(LD_START[q]+would)%32;
@@ -2902,9 +2902,9 @@ function ldAi(){
       var o=LD.pc[k];
       if(o.q===q||o.fin||o.step<0) continue;
       var ot=(LD_START[o.q]+o.step)%32;
-      if(ot===ct) sc+=26;            /* 踩到对手 */
+      if(ot===ct) sc+=(DIFF===2?34:26);   /* 踩到对手 */
       var gap=(ct-ot+32)%32;         /* 对手在身后多远 */
-      if(gap>=1 && gap<=6) sc-=9;    /* 落点会被对手追上 */
+      if(gap>=1 && gap<=6) sc-=(DIFF===2?15:9);   /* 落点会被对手追上 */
     }
     if(!(cand.step<0) && would>=LD_GOAL){
       sc+=20;
