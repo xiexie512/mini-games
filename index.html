@@ -752,6 +752,51 @@ body.pic .fm-seed .scost{display:none}
 .mn-gem svg{display:block;width:100%;height:100%}
 .mn-ore-list .or{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;justify-content:space-between;background:rgba(255,255,255,.055);border:.15vmin solid rgba(255,255,255,.1);border-radius:1.4vmin;padding:.55vmin 1vmin;margin-bottom:.7vmin;font-size:1.6vmin;color:#dfeee6}
 .mn-ore-list .or b{color:#ffe0a0;font-weight:700}
+
+/* ---------- 世界地图 ---------- */
+#s-world{background:#082015;overflow:hidden}
+.wd-hud{position:absolute;top:0;left:0;right:0;height:11.4vmin;z-index:14;display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;padding:0 3.2vmin;background:-webkit-linear-gradient(rgba(4,18,12,.92),rgba(4,18,12,0));background:linear-gradient(rgba(4,18,12,.92),rgba(4,18,12,0));pointer-events:none}
+.wd-hud>*{pointer-events:auto}
+.wd-logo{font-size:2.7vmin;color:#f6e6bf;font-weight:800;letter-spacing:.1vmin;margin-right:2.4vmin;text-shadow:0 .3vmin 1vmin rgba(0,0,0,.6)}
+.wd-logo em{font-style:normal;color:#ffd76a}
+.wd-coin{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;height:6.4vmin;padding:0 2vmin;border-radius:3.2vmin;background:rgba(255,255,255,.09);border:.18vmin solid rgba(246,196,83,.45);color:#ffe0a0;font-size:2.1vmin;font-weight:700}
+.wd-coin svg{width:3.2vmin;height:3.2vmin;margin-right:.9vmin;display:block}
+.wd-sp{flex:1}
+.wd-btn{height:6.4vmin;padding:0 2.2vmin;border-radius:3.2vmin;background:rgba(255,255,255,.09);border:.18vmin solid rgba(255,255,255,.22);color:#d6ecdd;font-size:2vmin;font-weight:600;display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;margin-left:1.4vmin;font-family:inherit;-webkit-appearance:none;appearance:none}
+.wd-btn svg{width:3.1vmin;height:3.1vmin;margin-right:.8vmin;display:block}
+.wd-btn:active{background:rgba(255,255,255,.18)}
+.wd-btn.gold{background:-webkit-linear-gradient(#ffd76a,#eaa61d);background:linear-gradient(#ffd76a,#eaa61d);border-color:rgba(255,255,255,.4);color:#4a2c00;font-weight:800}
+.wd-map{position:absolute;top:0;left:0;right:0;bottom:0;overflow:hidden}
+.wd-svg{position:absolute;top:0;left:0;width:100%;height:100%;display:block}
+.poi{position:absolute;width:24vmin;margin:0;padding:0;border:0;background:transparent;z-index:8;-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%);-webkit-appearance:none;appearance:none;font-family:inherit;text-align:center}
+.poi-art{width:23vmin;height:17vmin;margin:0 auto;position:relative}
+.poi-art svg{width:100%;height:100%;display:block;overflow:visible}
+.poi-nm{display:inline-block;margin-top:.2vmin;padding:.5vmin 1.6vmin;border-radius:2vmin;background:rgba(6,26,17,.86);border:.16vmin solid rgba(246,196,83,.5);color:#ffe9b8;font-size:1.95vmin;font-weight:700;letter-spacing:.06vmin;white-space:nowrap;box-shadow:0 .5vmin 1.4vmin rgba(0,0,0,.5)}
+.poi-sub{display:block;margin-top:.4vmin;font-size:1.5vmin;color:#8fc9a8;letter-spacing:.04vmin}
+.poi:active .poi-art{-webkit-transform:scale(.94);transform:scale(.94)}
+.poi-ring{position:absolute;left:50%;bottom:-.6vmin;width:15vmin;height:15vmin;margin-left:-7.5vmin;border-radius:50%;border:.3vmin solid rgba(246,196,83,.28);z-index:-1;-webkit-animation:poiPulse 2.6s ease-in-out infinite;animation:poiPulse 2.6s ease-in-out infinite}
+@-webkit-keyframes poiPulse{0%,100%{opacity:.28;-webkit-transform:scale(.94)}50%{opacity:.7;-webkit-transform:scale(1.06)}}
+@keyframes poiPulse{0%,100%{opacity:.28;transform:scale(.94)}50%{opacity:.7;transform:scale(1.06)}}
+#wSheet{position:absolute;left:0;right:0;bottom:0;max-height:78vmin;background:-webkit-linear-gradient(rgba(8,27,18,.995),rgba(5,18,12,.999));background:linear-gradient(rgba(8,27,18,.995),rgba(5,18,12,.999));border-top:.3vmin solid rgba(246,196,83,.55);border-radius:3vmin 3vmin 0 0;z-index:40;display:none;padding:2.2vmin 3.2vmin 3vmin;overflow-y:auto;-webkit-overflow-scrolling:touch;box-shadow:0 -1.4vmin 4vmin rgba(0,0,0,.55)}
+#wSheet.on{display:block}
+.ws-hd{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;margin-bottom:1.8vmin}
+.ws-t{font-size:3.1vmin;color:#f6e6bf;font-weight:800;letter-spacing:.08vmin}
+.ws-sub{font-size:1.8vmin;color:#8fc9a8;margin-left:1.4vmin;padding-top:.5vmin}
+.ws-sp{flex:1}
+.ws-x{width:7.6vmin;height:7.6vmin;border-radius:50%;background:rgba(255,255,255,.1);border:.18vmin solid rgba(255,255,255,.24);color:#e6f4ea;display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;-webkit-box-pack:center;justify-content:center;-webkit-appearance:none;appearance:none;font-family:inherit}
+.ws-x svg{width:3.6vmin;height:3.6vmin;display:block}
+.ws-grid{display:-webkit-box;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+.ws-it{width:calc((100% - 7.2vmin)/6);margin:0 1.2vmin 1.5vmin 0;padding:0;border:0;background:transparent;-webkit-appearance:none;appearance:none;font-family:inherit;text-align:center}
+.ws-it:nth-child(6n){margin-right:0}
+.ws-it img{width:100%;display:block;border-radius:2.2vmin;box-shadow:0 .6vmin 1.6vmin rgba(0,0,0,.45)}
+.ws-it span{display:block;font-size:1.75vmin;color:#cde8d8;margin-top:.7vmin;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ws-it:active img{-webkit-transform:scale(.95);transform:scale(.95)}
+.backWorld{position:absolute;top:2.6vmin;left:3vmin;z-index:31;height:6.6vmin;padding:0 2.4vmin;border-radius:3.3vmin;background:rgba(255,255,255,.1);border:.18vmin solid rgba(255,255,255,.24);color:#d6ecdd;font-size:2vmin;font-weight:600;font-family:inherit;-webkit-appearance:none;appearance:none}
+.backWorld:active{background:rgba(255,255,255,.2)}
+.wd-tip{position:absolute;left:50%;bottom:2.2vmin;-webkit-transform:translateX(-50%);transform:translateX(-50%);z-index:12;font-size:1.8vmin;color:#9fd3b6;background:rgba(6,26,17,.8);padding:.8vmin 2.2vmin;border-radius:2vmin;border:.15vmin solid rgba(255,255,255,.12);white-space:nowrap}
+body.pic .poi-nm,body.pic .poi-sub,body.pic .wd-logo,body.pic .wd-tip,body.pic .ws-t,body.pic .ws-sub,body.pic .ws-it span{display:none}
+body.pic .poi-art{width:27vmin;height:20vmin}
+body.pic .poi{width:28vmin}
 </style>
 <link rel="icon" type="image/png" href="appicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="appicon-180.png">
@@ -779,9 +824,86 @@ body.pic .fm-seed .scost{display:none}
   <div class="sp-coins">单文件 · 已缓存到本机</div>
 </div>
 
-<div class="screen on" id="s-lobby">
-  <div class="picToggle" id="picToggle"></div>
-  <div class="hotBtn" id="hotBtn"></div>
+<div class="screen on" id="s-world">
+  <div class="wd-map">
+    <svg class="wd-svg" viewBox="0 0 1000 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2a6480"/><stop offset=".55" stop-color="#4a8f8a"/><stop offset="1" stop-color="#7cbb8c"/>
+        </linearGradient>
+        <linearGradient id="grd" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#519459"/><stop offset=".4" stop-color="#3d7c48"/><stop offset="1" stop-color="#215130"/>
+        </linearGradient>
+        <linearGradient id="pond" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#69c2dc"/><stop offset="1" stop-color="#2a7a97"/>
+        </linearGradient>
+        <radialGradient id="sun" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="#fff0bd" stop-opacity=".9"/><stop offset="1" stop-color="#fff0bd" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect x="0" y="0" width="1000" height="720" fill="url(#sky)"/>
+      <circle cx="748" cy="72" r="170" fill="url(#sun)"/>
+      <g fill="#eaf6f8" opacity=".3">
+        <ellipse cx="168" cy="80" rx="74" ry="25"/><ellipse cx="222" cy="70" rx="48" ry="19"/>
+        <ellipse cx="470" cy="52" rx="60" ry="20"/><ellipse cx="516" cy="44" rx="38" ry="15"/>
+        <ellipse cx="862" cy="176" rx="46" ry="15"/>
+      </g>
+      <path d="M0 302 L118 172 L228 252 L332 150 L452 268 L562 182 L692 276 L802 166 L902 250 L1000 192 L1000 442 L0 442 Z" fill="#1e4f36" opacity=".78"/>
+      <path d="M0 344 L142 236 L262 312 L392 216 L522 324 L652 234 L782 320 L902 246 L1000 316 L1000 470 L0 470 Z" fill="#276149" opacity=".92"/>
+      <ellipse cx="500" cy="432" rx="540" ry="42" fill="#8fd7b0" opacity=".12"/>
+      <path d="M0 386 Q250 366 500 382 T1000 372 L1000 720 L0 720 Z" fill="url(#grd)"/>
+      <g stroke="#579a62" stroke-width="2.2" opacity=".3" fill="none">
+        <path d="M0 446 Q250 426 500 442 T1000 432"/>
+        <path d="M0 512 Q250 492 500 508 T1000 498"/>
+        <path d="M0 588 Q250 568 500 584 T1000 574"/>
+        <path d="M0 668 Q250 648 500 664 T1000 654"/>
+      </g>
+      <ellipse cx="88" cy="676" rx="76" ry="32" fill="url(#pond)"/>
+      <ellipse cx="88" cy="668" rx="54" ry="18" fill="#9fe0f0" opacity=".3"/>
+      <path d="M30 452 Q500 428 970 452" stroke="#c9b189" stroke-width="20" fill="none" stroke-linecap="round" opacity=".92"/>
+      <path d="M30 452 Q500 428 970 452" stroke="#e6d6b6" stroke-width="4" fill="none" stroke-linecap="round" opacity=".32"/>
+      <path d="M500 444 C486 486 512 512 500 560" stroke="#c9b189" stroke-width="14" fill="none" stroke-linecap="round" opacity=".85"/>
+      <g>
+        <g transform="translate(96,336)"><rect x="-3.2" y="6" width="6.4" height="17" fill="#4a3a24"/><circle cx="0" cy="0" r="16" fill="#2b6739"/><circle cx="-8" cy="-8" r="10" fill="#348049"/></g>
+        <g transform="translate(148,312)"><rect x="-2.6" y="5" width="5.2" height="14" fill="#4a3a24"/><circle cx="0" cy="0" r="12" fill="#29603a"/></g>
+        <g transform="translate(268,352)"><rect x="-2.8" y="5.6" width="5.6" height="15" fill="#4a3a24"/><circle cx="0" cy="0" r="13" fill="#2d6b3d"/></g>
+        <g transform="translate(930,340)"><rect x="-3.2" y="6" width="6.4" height="17" fill="#4a3a24"/><circle cx="0" cy="0" r="16" fill="#2b6739"/><circle cx="8" cy="-9" r="10" fill="#348049"/></g>
+        <g transform="translate(872,308)"><rect x="-2.6" y="5" width="5.2" height="14" fill="#4a3a24"/><circle cx="0" cy="0" r="12" fill="#29603a"/></g>
+        <g transform="translate(238,700)"><rect x="-3" y="6" width="6" height="15" fill="#4a3a24"/><circle cx="0" cy="0" r="14" fill="#2b6739"/></g>
+        <g transform="translate(700,706)"><rect x="-3" y="6" width="6" height="15" fill="#4a3a24"/><circle cx="0" cy="0" r="14" fill="#2b6739"/><circle cx="-8" cy="-8" r="9" fill="#327c45"/></g>
+        <g transform="translate(956,690)"><rect x="-2.8" y="5.6" width="5.6" height="15" fill="#4a3a24"/><circle cx="0" cy="0" r="13" fill="#2d6b3d"/></g>
+      </g>
+      <g opacity=".45" fill="#28603a">
+        <circle cx="318" cy="654" r="24"/><circle cx="344" cy="670" r="18"/>
+        <circle cx="626" cy="640" r="22"/><circle cx="650" cy="656" r="16"/>
+      </g>
+    </svg>
+    <div id="wdPois"></div>
+  </div>
+  <div class="wd-hud">
+    <div class="wd-logo">小游戏<em>世界</em></div>
+    <div class="wd-coin" id="wdCoin"><span class="wdc-ic"></span><span id="wdCoinN">0</span></div>
+    <div class="wd-sp"></div>
+    <button class="wd-btn" id="wdAll"><span class="wdb-ic"></span>全部 29 款</button>
+  </div>
+  <div class="wd-tip">点地块进入玩法，游戏里可随时回来</div>
+</div>
+
+<div id="wSheet">
+  <div class="ws-hd">
+    <div class="ws-t" id="wsTitle">地点</div>
+    <div class="ws-sub" id="wsSub"></div>
+    <div class="ws-sp"></div>
+    <button class="ws-x" id="wsClose" aria-label="关闭"><span class="wsxi"></span></button>
+  </div>
+  <div class="ws-grid" id="wsGrid"></div>
+</div>
+
+<div class="picToggle" id="picToggle"></div>
+<div class="hotBtn" id="hotBtn"></div>
+
+<div class="screen" id="s-lobby">
+  <button class="backWorld" onclick="goto('world')">← 回到世界</button>
   <div class="lobby-in">
     <div class="hero">
       <div class="brand">小游戏<em>合集</em></div>
@@ -3157,7 +3279,8 @@ function pickDiff(name, then){
   var ic=$('mIcon');
   if(ic){ ic.innerHTML=ICON.auto; ic.className='mIcon'; }
 }
-function goto(name){
+function goto(name, force){
+  if(name==='lobby' && !force){ name='world'; }
   if(DIFF_GAMES[name]===1 && _diffGate!==name){
     pickDiff(name, function(){ _diffGate=name; goto(name); });
     return;
@@ -3165,10 +3288,11 @@ function goto(name){
   _diffGate=null;
   stopActive();
   hideModal();
-  var screens = ['s-lobby','s-farm','s-ddz','s-gomoku','s-g2048','s-memory','s-snake','s-cut','s-run','s-sudoku','s-klotski','s-flappy','s-mahjong','s-mines','s-push','s-brick','s-tetris','s-bj','s-slide','s-klondike','s-xiangqi','s-whack','s-othello','s-llk','s-star','s-c4','s-fc','s-p24','s-chess','s-ludo'];
+  var screens = ['s-world','s-lobby','s-farm','s-ddz','s-gomoku','s-g2048','s-memory','s-snake','s-cut','s-run','s-sudoku','s-klotski','s-flappy','s-mahjong','s-mines','s-push','s-brick','s-tetris','s-bj','s-slide','s-klondike','s-xiangqi','s-whack','s-othello','s-llk','s-star','s-c4','s-fc','s-p24','s-chess','s-ludo'];
   for(var i=0;i<screens.length;i++) $(screens[i]).className = 'screen';
   $('s-'+name).className = 'screen on';
   current = name;
+  if(name === 'world'){ wdSync(); wdSheetClose(); }
   if(name === 'farm'){ fmInit(); }
   else if(name === 'ddz'){ newGame(); }
   else if(name === 'gomoku'){ gomokuInit(); }
@@ -8805,6 +8929,174 @@ function fmMineTick(){
   return ch;
 }
 
+
+/* ==================== 世界地图 ==================== */
+var WD_POI = [
+  {k:'card',   n:'牌馆',   s:'斗地主 · 麻将 · 21 点', x:15, y:44},
+  {k:'tower',  n:'智塔',   s:'益智 9 款',            x:50, y:40},
+  {k:'board',  n:'棋苑',   s:'棋类 6 款',            x:85, y:44},
+  {k:'farm',   n:'开心农场', s:'种田 · 养殖 · 挖矿',  x:15, y:76},
+  {k:'arcade', n:'街机厅', s:'街机 7 款',            x:79, y:76},
+  {k:'plaza',  n:'广场',   s:'全部游戏',             x:50, y:72}
+];
+var WD_SETS = {
+  farm:  ['farm'],
+  card:  ['ddz','mahjong','bj','klondike','fc','p24'],
+  board: ['xiangqi','chess','gomoku','othello','c4','ludo'],
+  tower: ['g2048','sudoku','klotski','llk','star','memory','slide','push','mines'],
+  arcade:['snake','run','flappy','brick','tetris','whack','cut'],
+  plaza: ['farm','ddz','mahjong','bj','klondike','fc','p24','xiangqi','chess','gomoku','othello','c4','ludo','g2048','sudoku','klotski','llk','star','memory','slide','push','mines','snake','run','flappy','brick','tetris','whack','cut']
+};
+function wdName(k){
+  var t = document.querySelector('#tileGrid .tile[data-go="'+k+'"] h3');
+  if(t && t.textContent) return t.textContent.replace(/\s+/g,'');
+  return k;
+}
+/* 六座建筑的矢量图形 */
+function wdArt(k){
+  var S = '<svg viewBox="0 0 100 78" width="100%" height="100%">';
+  var sh = '<ellipse cx="50" cy="69" rx="33" ry="5.2" fill="#06170e" opacity=".18"/>';
+  var g = '';
+  if(k==='farm'){
+    g = sh
+      + '<g stroke="#7fc25f" stroke-width="2.6" opacity=".85" fill="none"><path d="M14 74h72M10 66h80"/></g>'
+      + '<rect x="32" y="34" width="36" height="30" fill="#b8452f"/>'
+      + '<path d="M29 37 L50 15 L71 37 Z" fill="#8d3123"/>'
+      + '<path d="M29 37 L71 37" stroke="#f0c08a" stroke-width="1.6"/>'
+      + '<rect x="43" y="47" width="14" height="17" fill="#5b1f16"/>'
+      + '<path d="M43 47 L57 64 M57 47 L43 64" stroke="#e8c9a0" stroke-width="1.5"/>'
+      + '<circle cx="50" cy="30" r="3.4" fill="#ffe9a8"/>'
+
+  } else if(k==='card'){
+    g = sh
+      + '<rect x="20" y="38" width="60" height="28" fill="#3b5a78"/>'
+      + '<path d="M16 40 L50 14 L84 40 Z" fill="#c9452f"/>'
+      + '<path d="M16 40 L84 40" stroke="#f0c08a" stroke-width="1.6"/>'
+      + '<rect x="43" y="50" width="14" height="16" fill="#1a2736"/>'
+      + '<rect x="26" y="46" width="11" height="9" rx="1" fill="#ffe9a8" opacity=".85"/>'
+      + '<rect x="63" y="46" width="11" height="9" rx="1" fill="#ffe9a8" opacity=".85"/>'
+      + '<g transform="translate(66,22) rotate(14)"><rect x="-7" y="-10" width="14" height="20" rx="2.4" fill="#f7f2e6"/><circle cx="0" cy="-1" r="3" fill="#d84a35"/><circle cx="0" cy="5" r="3" fill="#d84a35"/><path d="M-3 2 L3 2" stroke="#d84a35" stroke-width="1.6"/></g>';
+  } else if(k==='tower'){
+    g = sh
+      + '<path d="M50 4 L57 20 L43 20 Z" fill="#f6c453"/>'
+      + '<rect x="38" y="20" width="24" height="15" fill="#8f9bab"/>'
+      + '<rect x="33" y="35" width="34" height="17" fill="#7c8898"/>'
+      + '<rect x="27" y="52" width="46" height="14" fill="#697585"/>'
+      + '<rect x="45" y="54" width="10" height="12" rx="2" fill="#232f3d"/>'
+      + '<circle cx="50" cy="27" r="2.6" fill="#ffe9a8"/>'
+      + '<rect x="39" y="42" width="5" height="5" fill="#ffe9a8" opacity=".8"/>'
+      + '<rect x="56" y="42" width="5" height="5" fill="#ffe9a8" opacity=".8"/>'
+      + '<path d="M27 52 L73 52" stroke="#aab6c4" stroke-width="2"/>'
+      + '<circle cx="24" cy="24" r="1.8" fill="#ffe9a8" opacity=".9"/><circle cx="78" cy="18" r="1.5" fill="#ffe9a8" opacity=".7"/>';
+  } else if(k==='board'){
+    g = sh
+      + '<path d="M50 10 L88 32 L12 32 Z" fill="#2f6f5a"/>'
+      + '<path d="M12 32 L88 32" stroke="#f6c453" stroke-width="2.2"/>'
+      + '<path d="M12 32 L6 26 M88 32 L94 26" stroke="#2f6f5a" stroke-width="3" stroke-linecap="round"/>'
+      + '<rect x="26" y="33" width="6" height="27" fill="#8a6a45"/>'
+      + '<rect x="68" y="33" width="6" height="27" fill="#8a6a45"/>'
+      + '<rect x="20" y="60" width="60" height="6" rx="1.5" fill="#5c4630"/>'
+      + '<g transform="translate(50,47)"><rect x="-11" y="-8" width="22" height="16" fill="#e8d5a8"/>'
+      + '<path d="M-11 -3h22M-11 2h22M-4 -8v16M4 -8v16" stroke="#8a6a45" stroke-width=".9"/></g>'
+      + '<circle cx="30" cy="22" r="3" fill="#c9452f"/><circle cx="70" cy="22" r="3" fill="#1a2736"/>';
+  } else if(k==='arcade'){
+    g = sh
+      + '<rect x="18" y="36" width="64" height="32" rx="4" fill="#2b2440"/>'
+      + '<path d="M18 36 Q50 8 82 36" stroke="#ff5fa2" stroke-width="4" fill="none" stroke-linecap="round"/>'
+      + '<path d="M18 36 Q50 8 82 36" stroke="#ffd76a" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".7"/>'
+      + '<rect x="26" y="44" width="20" height="15" rx="2" fill="#5ce1e6"/>'
+      + '<rect x="54" y="44" width="20" height="15" rx="2" fill="#ffd76a"/>'
+      + '<circle cx="32" cy="63" r="2.2" fill="#ff5fa2"/><circle cx="40" cy="63" r="2.2" fill="#5ce1e6"/>'
+      + '<circle cx="60" cy="63" r="2.2" fill="#ffd76a"/><circle cx="68" cy="63" r="2.2" fill="#ff5fa2"/>'
+      + '<path d="M33 51 L41 51 M37 47 L37 55" stroke="#1a2736" stroke-width="2"/>';
+  } else {
+    g = sh
+      + '<ellipse cx="50" cy="62" rx="32" ry="9" fill="#7c8898"/>'
+      + '<ellipse cx="50" cy="60" rx="26" ry="6.5" fill="#8ad3ea"/>'
+      + '<path d="M50 58 C40 44 44 32 50 24 C56 32 60 44 50 58Z" fill="#a9e2f2" opacity=".9"/>'
+      + '<path d="M50 56 C44 46 46 36 50 30" stroke="#e9fbff" stroke-width="1.6" fill="none" opacity=".8"/>'
+      + '<rect x="70" y="22" width="2.8" height="38" fill="#8a6a45"/>'
+      + '<path d="M72.8 24 L88 30 L72.8 36 Z" fill="#f6c453"/>'
+      + '<circle cx="27" cy="43" r="1.9" fill="#ffe9a8" opacity=".7"/>'
+      + '<circle cx="86" cy="50" r="1.6" fill="#a9e2f2" opacity=".65"/>';
+  }
+  return S + g + '</svg>';
+}
+function wdRender(){
+  var box = $('wdPois'); if(!box || box.getAttribute('data-done')==='1') return;
+  var html = '';
+  for(var i=0;i<WD_POI.length;i++){
+    var p = WD_POI[i];
+    html += '<button class="poi" data-poi="'+p.k+'" style="left:'+p.x+'%;top:'+p.y+'%">'
+      + '<span class="poi-art">'+wdArt(p.k)+'</span>'
+      + '<span class="poi-nm">'+p.n+'</span>'
+      + '<span class="poi-sub">'+p.s+'</span>'
+      + '</button>';
+  }
+  box.innerHTML = html;
+  box.setAttribute('data-done','1');
+  var bs = box.querySelectorAll('.poi');
+  for(var j=0;j<bs.length;j++){
+    (function(b){
+      b.onclick = function(){ initAudio(); sfx('click'); wdOpen(b.getAttribute('data-poi')); };
+    })(bs[j]);
+  }
+}
+function wdSync(){
+  var n = $('wdCoinN'); if(!n) return;
+  var c = 120;
+  if(FM && typeof FM.coin==='number') c = FM.coin;
+  else { try{ var raw=localStorage.getItem('farmSave'); if(raw){ var o=JSON.parse(raw); if(o && typeof o.coin==='number') c=o.coin; } }catch(e){} }
+  n.textContent = '' + c;
+}
+function wdSheetClose(){
+  var sh = $('wSheet'); if(sh) sh.className = '';
+}
+function wdOpen(k){
+  var set = WD_SETS[k]; if(!set) return;
+  if(set.length === 1){ sfx('select'); goto(set[0]); return; }
+  var g = $('wsGrid'), t = $('wsTitle'), sub = $('wsSub');
+  if(!g) return;
+  var nm = '地点', sb = '';
+  for(var i=0;i<WD_POI.length;i++){ if(WD_POI[i].k===k){ nm=WD_POI[i].n; sb=WD_POI[i].s; } }
+  if(t) t.textContent = nm;
+  if(sub) sub.textContent = sb;
+  var html = '';
+  for(var j=0;j<set.length;j++){
+    var key = set[j];
+    var pic = PICTILE[key] || '';
+    html += '<button class="ws-it" data-k="'+key+'">'
+      + (pic ? '<img src="'+pic+'" alt="">' : '<img alt="">')
+      + '<span>'+wdName(key)+'</span></button>';
+  }
+  g.innerHTML = html;
+  var bs = g.querySelectorAll('.ws-it');
+  for(var m=0;m<bs.length;m++){
+    (function(b){
+      b.onclick = function(){
+        initAudio(); sfx('select');
+        wdSheetClose();
+        goto(b.getAttribute('data-k'));
+      };
+    })(bs[m]);
+  }
+  var sh = $('wSheet');
+  if(sh){ sh.className = 'on'; sh.scrollTop = 0; }
+}
+function wdBoot(){
+  wdRender();
+  wdSync();
+  var all = $('wdAll');
+  if(all) all.onclick = function(){ initAudio(); sfx('click'); goto('lobby', 1); };
+  var x = $('wsClose');
+  if(x) x.onclick = function(){ sfx('click'); wdSheetClose(); };
+  var ci = $('wdCoin'); if(ci) ci.onclick = function(){ sfx('click'); goto('farm'); };
+  var a = document.querySelector('.wdc-ic'), b = document.querySelector('.wdb-ic'), c = document.querySelector('.wsxi');
+  if(a) a.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#ffd76a" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.4v9.2M9.2 10.1h5.6M9.2 13.9h5.6"/></svg>';
+  if(b && ICON && ICON.grid) b.innerHTML = ICON.grid;
+  if(c && ICON && ICON.pass) c.innerHTML = ICON.pass;
+}
+if(document.getElementById('wdPois')) wdBoot();
 </script>
 <script>
 (function(){ if(!('serviceWorker' in navigator)) return;
