@@ -3291,55 +3291,176 @@ function genPlays(hand){
   return res;
 }
 
-function aiChoose(hand, lastPlay, seat, ctx){
-  var plays=genPlays(hand);
-  var last = (lastPlay && lastPlay.seat!==seat) ? lastPlay : null;
-  var i;
+/* 估算这手牌最少要几手才能走完（贪心拆分：王炸→炸弹→顺子→连对→三张→对子→单张） */
+function handSplit(hand){
+  var cnt={}, i, k, r, q, st, len, n2, hands=0, ranks=[];
+  for(i=0;i<hand.length;i++) cnt[hand[i].r]=(cnt[hand[i].r]||0)+1;
+  for(k in cnt) ranks.push(parseInt(k,10));
+  ranks.sort(function(a,b){ return a-b; });
+  if(cnt[16] && cnt[17]){ hands++; cnt[16]=0; cnt[17]=0; }
+  for(i=0;i<ranks.length;i++){ if(cnt[ranks[i]]===4){ hands++; cnt[ranks[i]]=0; } }
+  var again=true;
+  while(again){
+    again=false; var bestS=null, bestL=0;
+    for(st=3;st<=10;st++){
+      len=0;
+      for(q=st;q<=14;q++){ if(cnt[q]>0) len++; else break; }
+      if(len>=5 && len>bestL){ bestL=len; bestS=st; }
+    }
+    if(bestS!==null){ hands++; for(q=bestS;q<bestS+bestL;q++) cnt[q]--; again=true; }
+  }
+  again=true;
+  while(again){
+    again=false;
+    for(st=3;st<=12;st++){
+      n2=0;
+      for(q=st;q<=14;q++){ if(cnt[q]>=2) n2++; else break; }
+      if(n2>=3){ hands++; for(q=st;q<st+n2;q++) cnt[q]-=2; again=true; break; }
+    }
+  }
+  /* 三张能带走单张/对子，合并计算 */
+  var tri=0, one=0, two=0;
+  for(i=0;i<ranks.length;i++){
+    r=ranks[i]; var c2=cnt[r]||0;
+    if(c2>=3){ tri++; c2-=3; }
+    if(c2===2) two++;
+    else if(c2===1) one++;
+  }
+  hands += tri + two + Math.max(0, one-tri);
+  return hands;
+}
 
+/* 别人手里还剩哪些牌：全牌 - 我的手牌 - 已出的牌 */
+function unseenCount(hand, played){
+  var cnt={}, r, i;
+  for(r=3;r<=15;r++) cnt[r]=4;
+  cnt[16]=1; cnt[17]=1;
+  for(i=0;i<hand.length;i++) cnt[hand[i].r]--;
+  var pl=played||[];
+  for(i=0;i<pl.length;i++){ if(cnt[pl[i].r]>0) cnt[pl[i].r]--; }
+  return cnt;
+}
+function hasHigher(cnt, r){
+  for(var x=r+1;x<=17;x++){ if(cnt[x]>0) return true; }
+  return false;
+}
+function aiChoose(hand, lastPlay, seat, ctx){
+  var plays=genPlays(hand), i;
+  var last=(lastPlay && lastPlay.seat!==seat && lastPlay.combo) ? lastPlay : null;
+  var lens=ctx.lens || [hand.length, 17, 17];
+  var LL=ctx.landlord;
+  var isFarmer=(seat!==LL);
+  var cnt=unseenCount(hand, ctx.played);
+  var m=countMap(hand);
+  var enemyMin=99, partnerLen=99;
+  for(i=0;i<3;i++){
+    if(i===seat) continue;
+    if(isFarmer && i!==LL){ partnerLen=lens[i]; }
+    else if(lens[i]<enemyMin){ enemyMin=lens[i]; }
+  }
+
+  /* ---------- 主动出牌 ---------- */
   if(!last){
     var finish=null;
-    for(i=0;i<plays.length;i++){ if(plays[i].cards.length===hand.length){ finish=plays[i]; break; } }
+    for(i=0;i<plays.length;i++){
+      if(plays[i].cards.length===hand.length){ finish=plays[i]; break; }
+    }
     if(finish) return finish;
 
-    var normal=[];
+    var best=null, bestS=-1e9, s, cb, n, pool=[];
     for(i=0;i<plays.length;i++){
-      var c=plays[i].combo;
-      if(c.t!=='bomb' && c.t!=='rocket') normal.push(plays[i]);
+      var p=plays[i];
+      cb=p.combo; n=p.cards.length;
+      if(cb.t==='rocket') continue;
+      if(cb.t==='bomb') s=-90;
+      else if(cb.t==='straight'||cb.t==='pairs'||cb.t==='plane'||cb.t==='plane1'||cb.t==='plane2') s=60+n*2;
+      else if(cb.t==='triple1'||cb.t==='triple2') s=42;
+      else if(cb.t==='four2'||cb.t==='four2p') s=24;
+      else if(cb.t==='triple') s=34;
+      else if(cb.t==='pair') s=16;
+      else s=9;
+
+      /* 留 2 和王控场 */
+      if(n<=2 && cb.k>=16) s-=30;
+      else if(n<=2 && cb.k===15) s-=18;
+      else if(n===1 && cb.k===14) s-=9;
+
+      /* 拆牌代价：拆对子/三张去出单张 */
+      if(cb.t==='single' && m[cb.k]>=2) s-=11;
+      if(cb.t==='pair' && m[cb.k]>=3) s-=7;
+
+      /* 小牌先走 */
+      s -= cb.k*0.9;
+
+      /* 对手只剩 1 张：别出单张送他过牌 */
+      if(enemyMin===1 && n===1 && hasHigher(cnt, cb.k)) s-=130;
+      if(enemyMin===2 && cb.t==='pair' && hasHigher(cnt, cb.k)) s-=70;
+
+      /* 队友只剩 1-2 张：出小单张让他接 */
+      if(partnerLen<=2 && n===1) s+=32;
+
+      /* 手牌不多时优先甩长牌 */
+      if(hand.length<=6 && n>=3) s+=12;
+
+      pool.push({p:p, s:s});
     }
-    var pool = normal.length ? normal : plays;
-    pool.sort(function(a,b){
-      if(b.cards.length!==a.cards.length) return b.cards.length-a.cards.length;
-      return a.combo.k-b.combo.k;
-    });
-    if(pool[0].combo.t==='rocket' && pool.length>1) return pool[1];
-    return pool[0];
+    /* 精排：看哪一手能让剩下的牌最快走完 */
+    for(i=0;i<pool.length;i++){
+      var rest=hand.slice();
+      removeCards(rest, pool[i].p.cards);
+      pool[i].s -= handSplit(rest)*100;
+    }
+    pool.sort(function(x,y){ return y.s-x.s; });
+    /* 地主也留一点人性：不总是走最优那一手 */
+    var pickIdx=0;
+    if(!isFarmer && pool.length>=3 && Math.random()<0.32){
+      pickIdx=1+Math.floor(Math.random()*Math.min(2, pool.length-1));
+    }
+    best=pool[pickIdx].p;
+    return best || plays[0];
   }
 
-  var cand=[];
-  for(i=0;i<plays.length;i++){ if(beats(plays[i].combo,last.combo)) cand.push(plays[i]); }
+  /* ---------- 跟牌 ---------- */
+  var cand=[], cc;
+  for(i=0;i<plays.length;i++){ if(beats(plays[i].combo, last.combo)) cand.push(plays[i]); }
   if(!cand.length) return null;
 
-  var isFarmer = (seat!==ctx.landlord);
-  var lastIsPartner = isFarmer && (last.seat!==ctx.landlord);
-  var canFinish=false;
-  for(i=0;i<cand.length;i++){ if(cand[i].cards.length===hand.length){ canFinish=true; break; } }
-  if(lastIsPartner && !canFinish) return null;
-
-  var nb=[];
   for(i=0;i<cand.length;i++){
-    if(cand[i].combo.t!=='bomb' && cand[i].combo.t!=='rocket') nb.push(cand[i]);
+    if(cand[i].cards.length===hand.length) return cand[i];
   }
-  var pool2=nb;
-  if(!nb.length){
-    var enemyLow = ctx.lens[last.seat]<=4 || hand.length<=6;
-    if(!(enemyLow || Math.random()<0.35)) return null;
-    pool2=cand;
+
+  /* 上家是队友：默认不抢；只有我牌更少、更有望先走完时才接力 */
+  if(isFarmer && last.seat!==LL){
+    if(!(lens[seat]<=lens[last.seat] && lens[seat]<=8)) return null;
   }
-  pool2.sort(function(a,b){
-    if(a.combo.k!==b.combo.k) return a.combo.k-b.combo.k;
-    return a.cards.length-b.cards.length;
+
+  /* 对手出牌且他只剩 1-2 张：必须压，不能放他接风 */
+  /* 农民跟地主：每一手都要压，不能放地主接风连走 */
+  var mustBlock = isFarmer ? true : (lens[last.seat]<=2);
+  if(!mustBlock && lens[last.seat]<=4 && hand.length<=8) mustBlock=true;
+
+  var nb=[], bombs=[];
+  for(i=0;i<cand.length;i++){
+    cc=cand[i].combo.t;
+    if(cc==='bomb'||cc==='rocket') bombs.push(cand[i]);
+    else nb.push(cand[i]);
+  }
+  nb.sort(function(x,y){
+    if(x.combo.k!==y.combo.k) return x.combo.k-y.combo.k;
+    return x.cards.length-y.cards.length;
   });
-  return pool2[0];
+  if(nb.length){
+    var pick=nb[0];
+    /* 用 2 或王去压一手小牌，多半是浪费，留作控场 */
+    if(!mustBlock && pick.combo.k>=15 && last.combo.k<=11 && hand.length>5 && Math.random()<0.55) return null;
+    /* 拆对子去压一张单牌，价值不高 */
+    if(!mustBlock && pick.combo.t==='single' && m[pick.combo.k]>=2 && last.combo.k<=10 && Math.random()<0.5) return null;
+    return pick;
+  }
+  if(!bombs.length) return null;
+  if(!mustBlock && enemyMin>3 && hand.length>6) return null;
+  bombs.sort(function(x,y){ return x.combo.k-y.combo.k; });
+  return bombs[0];
 }
 
 function removeCards(hand, cards){
@@ -3576,16 +3697,30 @@ function newGame(){
   bidStep();
 }
 function handPower(hand){
-  var p=0, i, c;
+  var p=0, i, c, k, m=countMap(hand);
   for(i=0;i<hand.length;i++){
     c=hand[i];
-    if(c.r===17) p+=4;
-    else if(c.r===16) p+=3;
-    else if(c.r===15) p+=2;
-    else if(c.r===14) p+=1;
+    if(c.r===17) p+=5;
+    else if(c.r===16) p+=4;
+    else if(c.r===15) p+=2.5;
+    else if(c.r===14) p+=1.2;
+    else if(c.r===13) p+=0.4;
   }
-  var m=countMap(hand);
-  for(var k in m){ if(m[k]===4) p+=3; }
+  for(k in m){
+    if(m[k]===4) p+=3.5;
+    else if(m[k]===3) p+=0.6;
+  }
+  /* 连牌潜力 */
+  var rs=[];
+  for(k in m) rs.push(parseInt(k,10));
+  rs.sort(function(x,y){ return x-y; });
+  var run=1, bestRun=1;
+  for(i=1;i<rs.length;i++){
+    if(rs[i]===rs[i-1]+1 && rs[i]<=14) run++; else run=1;
+    if(run>bestRun) bestRun=run;
+  }
+  if(bestRun>=5) p+=2; else if(bestRun===4) p+=1;
+  if(m[16] && m[17]) p+=2;
   return p;
 }
 function bidStep(){
@@ -3616,7 +3751,7 @@ function humanBid(call){
 function aiBid(seat){
   if(state.phase!=='bid' || state.bidTurn!==seat) return;
   var p=handPower(state.hands[seat]);
-  var call = p>=7 || (p>=4 && Math.random()<0.35);
+  var call = p>=6.2 || (p>=4.2 && Math.random()<0.45);
   if(call){ setLandlord(seat); }
   else{ state.bidPassed++; state.bidTurn=(seat+1)%3; bidStep(); }
 }
@@ -3768,7 +3903,7 @@ function scheduleTurn(){
 }
 function aiTurn(seat){
   var lens=[state.hands[0].length,state.hands[1].length,state.hands[2].length];
-  var ctx={landlord:state.landlord, lens:lens};
+  var ctx={landlord:state.landlord, lens:lens, played:state.played||[]};
   var play=aiChoose(state.hands[seat], state.lastPlay, seat, ctx);
   if(play) doPlay(seat, play);
   else{ setStatus(SEAT_NAME[seat]+' 不要'); doPass(seat); }
@@ -7518,7 +7653,7 @@ function slCheck(){
 /* ==================== 热更新：联网时自动升到最新版 ==================== */
 (function hotUpdate(){
   var b = $('hotBtn'); if(!b) return;
-  if(window.__HOT_DISABLED){ paint('off'); b.onclick = function(){}; return; }
+  if(window.__HOT_DISABLED){ paint('off'); b.onclick=function(){}; return; }
   var AC = window.applicationCache || null;
   var busy = false, ready = false, suppress = false, applying = false, pend = false;
   var auto = true;                       /* 默认开启自动更新 */
@@ -7689,9 +7824,12 @@ function slCheck(){
 
 </script>
 <script>
-if('serviceWorker' in navigator && location.protocol === 'https:'){
-  window.addEventListener('load', function(){
-    navigator.serviceWorker.register('sw.js').catch(function(){});
+if('serviceWorker' in navigator && /^https?:/.test(location.protocol)){
+  window.addEventListener('load',function(){
+    navigator.serviceWorker.register('sw.js').then(function(reg){
+      reg.update();
+      setInterval(function(){ reg.update(); }, 60000);
+    }).catch(function(){});
   });
 }
 </script>
